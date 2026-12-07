@@ -2257,6 +2257,23 @@ export const registry: CategoryEntry[] = [
         ],
       },
       {
+        slug: "ai-chat",
+        name: "AI Chat",
+        description:
+          "A whole conversation in one component: replies stream in word by word under the turn you just sent, and the viewport holds that turn at the top so nothing moves while the answer grows. Copy, rate and retry sit under each reply, a pill appears when you scroll away, and the composer turns its send button into Stop while a reply runs.",
+        file: "components/agents/ai-chat.tsx",
+        usageFile: "components/previews/agents/ai-chat-usage.tsx",
+        launchedAt: "2026-12-08",
+        keywords: [
+          "AI chat React",
+          "streaming chat UI component",
+          "LLM chat interface",
+          "chat message list React",
+          "AI SDK chat UI",
+          "chat composer component",
+        ],
+      },
+      {
         slug: "todo-list",
         name: "Todo List",
         guide: agentGuides["todo-list"],

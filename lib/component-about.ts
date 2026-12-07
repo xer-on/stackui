@@ -2385,6 +2385,34 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
       },
     ],
   },
+  "ai-chat": {
+    overview:
+      "AI Chat is a complete React chat surface for AI apps, built with Framer Motion. It draws the conversation as turns: a person's message, then the replies it got. Sending a message pins that turn to the top of the viewport and gives it the viewport's height, so the reply streams into space that is already there and nothing under the reader's eyes moves. While a reply arrives, new words fade in as they come and a small dot pulses at the end; when it settles, copy, rate and retry fade in under it. A pill appears when the reader has scrolled away and widens to say a new reply is being written. The composer grows with the text, Enter sends and Shift+Enter adds a line, and the send control becomes Stop while a reply runs. Pass messages and status from the AI SDK's useChat; leave them out and the component runs a demo conversation of its own.",
+    useWhen: [
+      "An AI chat app needs the whole surface in one component: the thread, the composer, and copy, rating and retry under each reply.",
+      "A reply streams into a long scroll and the page must not shift while it arrives.",
+      "A prototype or docs page needs a working chat with no API behind it, since the demo answers on its own.",
+    ],
+    accessibility:
+      "The thread is a labelled scroll region that takes keyboard focus, so it can be scrolled without a mouse. The composer textarea has a label, Enter sends unless Shift is held or an input method is composing, and the send control's name changes to Stop while a reply runs. Reply actions are named buttons with tooltips, and the ratings carry aria-pressed. Reply state and the thinking step are announced in polite live regions, the streaming dot is hidden from assistive technology, and older replies keep their actions out of sight but still reachable with keyboard focus. With reduced motion words and bubbles fade without travelling, the orb does not turn and the shimmer does not sweep.",
+    faq: [
+      {
+        question: "How do I connect it to my API?",
+        answer:
+          "Pass messages and status straight from the AI SDK's useChat, then send in onSend and abort in onStop. onRetry receives the reply's id when Retry is pressed under it, and onFeedback receives the id and the rating, or null when the person takes the rating back.",
+      },
+      {
+        question: "Why does my message jump to the top?",
+        answer:
+          "That is the aim. The turn you sent is given the viewport's height and scrolled to the top, so the reply has room to arrive without pushing anything. When it ends the thread stays where it is, and the jump pill appears if you are below the new text.",
+      },
+      {
+        question: "Does it run a demo on its own?",
+        answer:
+          "Yes. Leave messages out and the component streams two canned replies, with Stop and Retry wired to its own state. Pass messages as an empty array to start with an empty chat and call your own API.",
+      },
+    ],
+  },
   "context-meter": {
     overview:
       "Context Meter is a React context window indicator for AI chat and agent apps, built with Framer Motion. A small pill with a ring and percentage sits in the composer, and the ring fills as the conversation grows. Press it and the pill itself grows into the panel, no separate dropdown: a token total, a segmented bar and a row per segment (system prompt, tools, files, messages) with its share and what is still free. It folds back into the pill on close. Near the limit the ring turns to the warning color, then danger, and an optional Compact button lets people free up space. The counting is yours: pass the segments and the window size, and shrink the segments when you compact. The panel renders in place over the page, so give it room in any parent that clips overflow.",

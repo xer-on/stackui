@@ -419,6 +419,11 @@ export const componentSeo: Record<string, ComponentSeo> = {
     description:
       "Free React chat composer with @-mentioned context tokens, removable chips, a model picker, file attach and a token budget bar. Motion, Base UI, shadcn install.",
   },
+  "ai-chat": {
+    title: "React AI Chat Component for Streaming Replies",
+    description:
+      "Free React AI chat for AI apps: a thread whose replies stream in word by word, with copy, rate and retry, a jump pill and a composer. Install with shadcn.",
+  },
   "context-meter": {
     title: "React Context Window Meter for AI Chat Apps",
     description:
