@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "stackui",
+  "description": "Free, MIT-licensed animated React components built on Framer Motion and Tailwind CSS 4. Motion primitives, charts, AI agent interface components and composed blocks, installed as source through the shadcn CLI (@stackui namespace).",
+  "folders": ["components", "lib"],
+  "excludeFiles": ["AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "brand.md"],
+  "rules": [
+    "Install components with the shadcn CLI: npx shadcn@latest add @stackui/<slug>. The slug list is at https://stackui.dev/r.",
+    "Components are copied into the project as source, so edit them in place instead of wrapping them.",
+    "Components use the motion package (Framer Motion v12) imported from motion/react, and Tailwind CSS 4.",
+    "Pass className to any component; it is merged with cn() from @/lib/utils.",
+    "Components respect prefers-reduced-motion through useReducedMotion; keep that gate when you change their motion.",
+    "User-facing strings can be translated through each component's labels prop or LocaleProvider."
+  ]
+}

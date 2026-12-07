@@ -1,0 +1,94 @@
+{
+  "header": {
+    "components": "Components",
+    "blocks": "Blocks",
+    "agents": "Agents",
+    "charts": "Charts",
+    "micro-interactions": "Interactions",
+    "sounds": "Sounds",
+    "playground": "Playground",
+    "themes": "Themes",
+    "resources": "Resources",
+    "motionGuides": "Motion guides",
+    "howToGuides": "How-to guides",
+    "menuCount": "{count} components",
+    "menu": {
+      "components": "Buttons, menus, inputs and overlays",
+      "blocks": "Composed widgets and full flows",
+      "agents": "Chat, reasoning and prompt input",
+      "playground": "Tune motion and copy the code",
+      "themes": "Pick colors and copy the tokens",
+      "motionGuides": "Timing, easing and reduced motion",
+      "howToGuides": "Recipes for common animated UI"
+    }
+  },
+  "sound": {
+    "label": "Mute sounds",
+    "mute": "Mute sounds",
+    "unmute": "Turn sounds on"
+  },
+  "mobileNav": {
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "title": "Menu"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "dock": {
+    "email": "Email"
+  },
+  "docsPages": {
+    "aiAgents": "AI Agents",
+    "agentGuide": "Agent Guide",
+    "motionGuides": "Motion Guides",
+    "themeSetup": "Theme setup",
+    "forCodingAgents": "For coding agents",
+    "theming": "Theming",
+    "motionPatterns": "Motion patterns"
+  },
+  "sidebar": {
+    "intro": "Intro",
+    "home": "Home",
+    "guides": "Guides",
+    "overview": "Overview",
+    "setup": "Setup",
+    "all": "All",
+    "filterByCategory": "Filter navigation by category",
+    "componentCategories": "Component categories",
+    "browseComponents": "Browse components",
+    "siteNavigation": "Site navigation",
+    "resources": "Resources"
+  },
+  "search": {
+    "label": "Search components",
+    "trigger": "Search",
+    "placeholder": "Search components…",
+    "empty": "No results found.",
+    "pages": "Pages"
+  },
+  "footer": {
+    "description": "Animated components for React and Next.js. Copy the source or install with the shadcn CLI.",
+    "columns": {
+      "library": "Library",
+      "learn": "Learn",
+      "agents": "For agents"
+    },
+    "agentGuide": "Agent guide",
+    "brand": "Brand",
+    "copyright": "© {year} stackui",
+    "docsTagline": "Motion components and agent UI for React",
+    "label": "Footer",
+    "keysHint": "Press a key, or type s t a c k",
+    "keysHintTouch": "Tap a key"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist.",
+    "homeLabel": "Back home",
+    "browseLabel": "Browse components"
+  }
+}

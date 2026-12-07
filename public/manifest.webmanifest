@@ -1,0 +1,17 @@
+{
+  "name": "stackui",
+  "short_name": "stackui",
+  "description": "Free, open-source animated components for React. Copy the source or install with the shadcn CLI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#151515",
+  "theme_color": "#151515",
+  "icons": [
+    {
+      "src": "/stackui-mark.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

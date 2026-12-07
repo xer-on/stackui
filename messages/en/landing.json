@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "headline": "Animated components for React",
+    "subtitle": "Copy-paste components built with Framer Motion and Tailwind CSS. Install one with the shadcn CLI and the source is yours.",
+    "browseComponents": "Browse components",
+    "opensInNewTab": "(opens in a new tab)",
+    "libraryCount": "<num>{count}</num> <muted>{library}</muted><sr> components</sr>",
+    "categoriesLabel": "Browse by category"
+  },
+  "home": {
+    "worksWith": "Works with",
+    "wall": {
+      "title": "Play with it.",
+      "titleMuted": "Every tile is the real component, running live.",
+      "browseAll": "Browse all components",
+      "filterLabel": "Filter by interaction",
+      "filters": {
+        "all": "All",
+        "hover": "Hover",
+        "press": "Press",
+        "drag": "Drag",
+        "type": "Type",
+        "loading": "Loading",
+        "sound": "Sound"
+      }
+    }
+  },
+  "card": {
+    "view": "View {name}"
+  },
+  "faq": {
+    "title": "A few things to know.",
+    "titleMuted": "Short answers to what people ask first.",
+    "free": {
+      "question": "Is stackui free for commercial projects?",
+      "answer": "Yes. The stackui library is MIT licensed, including commercial use and modification. Keep the copyright and license notice in copies or substantial portions of the source."
+    },
+    "install": {
+      "question": "How do I install a component?",
+      "answer": "Open a component page and copy its shadcn CLI command, such as <code>{command}</code>. You can also use npm, pnpm, or yarn, or copy the source from the Manual tab."
+    }
+  }
+}
+

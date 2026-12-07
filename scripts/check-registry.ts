@@ -1,0 +1,246 @@
+import { existsSync, readFileSync } from "node:fs";
+import { allComponents } from "../lib/registry";
+import { componentAbout } from "../lib/component-about";
+import { componentDates } from "../lib/component-dates";
+import { componentSeo, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX } from "../lib/component-seo";
+import { componentSummaries, SUMMARY_MAX } from "../lib/component-summaries";
+import { seoPages } from "../lib/seo-pages";
+import { variantCopy, VARIANT_SUMMARY_MAX } from "../lib/variant-copy";
+import { allVariantPages } from "../lib/variant-pages";
+import { allShadcnTargets, buildEntry, buildShadcnItem } from "../lib/registry-server";
+import { readSourceFile } from "../lib/source-files";
+import { getComponentProps, getReferencedTypes } from "../lib/props-extractor";
+import { redirectMatches, redirectSources } from "../lib/redirects";
+import { sitemap } from "../lib/sitemap";
+
+const errors: string[] = [];
+const slugLabels = new Map<string, string[]>();
+const installSlugLabels = new Map<string, string[]>();
+
+for (const component of allComponents()) {
+  const label = `${component.category.slug}/${component.slug}`;
+  slugLabels.set(component.slug, [...(slugLabels.get(component.slug) ?? []), label]);
+
+  try {
+    componentDates(component.category.slug, component.slug);
+  } catch (error) {
+    errors.push(`${label}: ${(error as Error).message}`);
+  }
+
+  try {
+    const entry = await buildEntry(component.category.slug, component.slug);
+    if (!entry) {
+      errors.push(`${label}: registry entry was not created`);
+    } else if (entry.files.length === 0) {
+      errors.push(`${label}: registry entry has no files`);
+    }
+  } catch (error) {
+    errors.push(`${label}: ${(error as Error).message}`);
+  }
+
+  for (const example of component.examples ?? []) {
+    for (const file of [example.file, example.previewFile]) {
+      try {
+        await readSourceFile(file);
+      } catch (error) {
+        errors.push(`${label}/${example.slug}: ${(error as Error).message}`);
+      }
+    }
+  }
+}
+
+for (const target of allShadcnTargets()) {
+  const label = `${target.categorySlug}/${target.slug}`;
+  installSlugLabels.set(target.slug, [...(installSlugLabels.get(target.slug) ?? []), label]);
+
+  try {
+    const item = await buildShadcnItem(target.categorySlug, target.slug);
+    if (!item) {
+      errors.push(`${label}: shadcn item was not created`);
+    } else if (item.files.length === 0) {
+      errors.push(`${label}: shadcn item has no files`);
+    }
+  } catch (error) {
+    errors.push(`${label}: ${(error as Error).message}`);
+  }
+}
+// Every component page needs About notes plus a search title and description
+// within the limits search results display, all written without em dashes.
+for (const component of allComponents()) {
+  const label = `${component.category.slug}/${component.slug}`;
+  const about = componentAbout[component.slug];
+  if (!about) {
+    errors.push(`${label}: missing entry in lib/component-about.ts`);
+  } else if (/\u2014/.test(JSON.stringify(about))) {
+    errors.push(`${label}: About copy contains an em dash`);
+  }
+  const summary = componentSummaries[component.slug];
+  if (!summary) {
+    errors.push(`${label}: missing summary in lib/component-summaries.ts`);
+  } else {
+    if (summary.length > SUMMARY_MAX) {
+      errors.push(`${label}: summary is ${summary.length} chars (max ${SUMMARY_MAX})`);
+    }
+    if (/—/.test(summary)) errors.push(`${label}: summary contains an em dash`);
+  }
+  const seo = componentSeo[component.slug];
+  if (!seo) {
+    errors.push(`${label}: missing entry in lib/component-seo.ts`);
+    continue;
+  }
+  if (seo.title.length > SEO_TITLE_MAX) {
+    errors.push(`${label}: SEO title is ${seo.title.length} chars (max ${SEO_TITLE_MAX})`);
+  }
+  if (seo.description.length > SEO_DESCRIPTION_MAX) {
+    errors.push(
+      `${label}: SEO description is ${seo.description.length} chars (max ${SEO_DESCRIPTION_MAX})`,
+    );
+  }
+  if (/\u2014/.test(seo.title + seo.description)) {
+    errors.push(`${label}: SEO copy contains an em dash`);
+  }
+}
+
+const componentSlugs = new Set(allComponents().map((component) => component.slug));
+for (const slug of [
+  ...Object.keys(componentSeo),
+  ...Object.keys(componentAbout),
+  ...Object.keys(componentSummaries),
+]) {
+  if (!componentSlugs.has(slug)) errors.push(`SEO, About or summary entry "${slug}" has no component`);
+}
+
+// Variant pages: every one needs its own name, search copy and summary.
+const variantInstallSlugs = new Set<string>();
+for (const { category, comp, example } of allVariantPages()) {
+  const label = `${category}/${comp.slug}/${example.slug}`;
+  variantInstallSlugs.add(example.installSlug);
+  const copy = variantCopy[example.installSlug];
+  if (!copy) {
+    errors.push(`${label}: missing entry "${example.installSlug}" in lib/variant-copy.ts`);
+    continue;
+  }
+  if (!copy.name.trim()) errors.push(`${label}: variant name is empty`);
+  if (copy.title.length > SEO_TITLE_MAX) {
+    errors.push(`${label}: variant title is ${copy.title.length} chars (max ${SEO_TITLE_MAX})`);
+  }
+  if (copy.description.length > SEO_DESCRIPTION_MAX) {
+    errors.push(
+      `${label}: variant description is ${copy.description.length} chars (max ${SEO_DESCRIPTION_MAX})`,
+    );
+  }
+  if (copy.summary.length > VARIANT_SUMMARY_MAX) {
+    errors.push(`${label}: variant summary is ${copy.summary.length} chars (max ${VARIANT_SUMMARY_MAX})`);
+  }
+  if (/—/.test(JSON.stringify(copy))) errors.push(`${label}: variant copy contains an em dash`);
+}
+for (const slug of Object.keys(variantCopy)) {
+  if (!variantInstallSlugs.has(slug)) errors.push(`Variant copy "${slug}" has no variant page`);
+}
+
+// Guides pages: search copy limits, real component links, unique slugs and
+// enough substance to stand on their own.
+{
+  const seen = new Set<string>();
+  for (const page of seoPages("guides")) {
+    const label = `/guides/${page.slug}`;
+    if (seen.has(page.slug)) errors.push(`${label}: duplicate slug`);
+    seen.add(page.slug);
+    if (page.title.length > SEO_TITLE_MAX) {
+      errors.push(`${label}: title is ${page.title.length} chars (max ${SEO_TITLE_MAX})`);
+    }
+    if (page.description.length > SEO_DESCRIPTION_MAX) {
+      errors.push(
+        `${label}: description is ${page.description.length} chars (max ${SEO_DESCRIPTION_MAX})`,
+      );
+    }
+    if (page.sections.length < 3) errors.push(`${label}: needs at least 3 sections`);
+    if (page.faq.length < 3) errors.push(`${label}: needs at least 3 FAQ items`);
+    if (/\u2014/.test(JSON.stringify(page))) errors.push(`${label}: contains an em dash`);
+    for (const slug of page.components) {
+      if (!componentSlugs.has(slug)) errors.push(`${label}: unknown component "${slug}"`);
+    }
+  }
+}
+
+// Cloudflare applies `_redirects` before it looks for a file, so a rule that
+// matches a real page sends every visitor of that page somewhere else.
+for (const { url } of sitemap()) {
+  const path = new URL(url).pathname;
+  for (const candidate of [path, `${path}.md`]) {
+    const source = redirectSources().find((rule) => redirectMatches(rule, candidate));
+    if (source) errors.push(`Redirect "${source}" shadows the page ${candidate}`);
+  }
+}
+
+// The code shown as a component's usage (the docs Usage tab, its Markdown and
+// what agents copy) must run in someone else's project: nothing from the site
+// chrome or the demo helpers. A preview that needs those sets `usageFile` to a
+// separate, plain composition instead.
+const SITE_ONLY_IMPORT = /from\s+["']@\/components\/(?:app|previews)\//;
+for (const component of allComponents()) {
+  const categorySlug = component.category.slug;
+  const targets = component.examples?.length
+    ? component.examples.map((example) => ({
+        label: `${categorySlug}/${component.slug}/${example.slug}`,
+        file: example.usageFile ?? example.previewFile,
+      }))
+    : [
+        {
+          label: `${categorySlug}/${component.slug}`,
+          file: component.usageFile ?? `components/previews/${categorySlug}/${component.slug}.preview.tsx`,
+        },
+      ];
+  for (const { label, file } of targets) {
+    if (!existsSync(file)) continue;
+    if (SITE_ONLY_IMPORT.test(readFileSync(file, "utf8"))) {
+      errors.push(
+        `${label}: usage code ${file} imports from the site or demo helpers; give it a plain usageFile`,
+      );
+    }
+  }
+}
+
+// Every prop, and every field of the data types props take (`CommandItem`),
+// carries a description: the API table, the Markdown, the registry JSON and
+// the MCP docs all show it, and an agent writing code against a component has
+// nothing else to go on. Add a one-line JSDoc comment on the member.
+const documentedFiles = new Set<string>();
+for (const component of allComponents()) {
+  const files = component.examples?.length
+    ? component.examples.map((example) => example.file)
+    : [component.file];
+  for (const file of files) {
+    if (documentedFiles.has(file) || file.startsWith("lib/sounds/")) continue;
+    documentedFiles.add(file);
+    for (const doc of getComponentProps(file)) {
+      for (const prop of doc.props) {
+        if (!prop.description) errors.push(`${file}: prop ${doc.displayName}.${prop.name} has no description`);
+      }
+    }
+    for (const type of getReferencedTypes(file)) {
+      for (const field of type.fields) {
+        if (!field.description) errors.push(`${type.file}: field ${type.name}.${field.name} has no description`);
+      }
+    }
+  }
+}
+
+for (const [slug, labels] of slugLabels) {
+  if (labels.length > 1) {
+    errors.push(`Duplicate component slug "${slug}" used by: ${labels.join(", ")}`);
+  }
+}
+
+for (const [slug, labels] of installSlugLabels) {
+  if (labels.length > 1) {
+    errors.push(`Duplicate install slug "${slug}" used by: ${labels.join(", ")}`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+
+console.log(`Validated ${allComponents().length} registry components.`);
