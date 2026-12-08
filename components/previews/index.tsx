@@ -51,6 +51,9 @@ export const previews: Record<string, ComponentType> = {
   "agents/ai-composer": dynamic(() =>
     import("./agents/ai-composer.preview").then((m) => m.AiComposerPreview),
   ),
+  "agents/ai-reasoning": dynamic(() =>
+    import("./agents/ai-reasoning.preview").then((m) => m.AIReasoningPreview),
+  ),
   "motion/sortable-stack": dynamic(() =>
     import("./motion/sortable-stack.preview").then((m) => m.SortableListPreview),
   ),

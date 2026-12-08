@@ -164,6 +164,8 @@ export const componentSummaries: Record<string, string> = {
   "voice-note": "A mic button that opens into a recording bar with a live waveform.",
   "ai-composer":
     "A chat composer with @-mentions, context chips and a token budget bar.",
+  "ai-reasoning":
+    "A thinking chain that folds into a summary and shows the answer.",
   "ai-chat":
     "A whole chat: streaming replies, actions, jump pill and a composer.",
   "context-meter": "A ring that shows how full an AI chat's context window is.",

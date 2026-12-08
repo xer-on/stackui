@@ -99,6 +99,7 @@ const COMPONENT_DATES = {
   "agents/voice-orb": { publishedAt: "2026-10-04", updatedAt: "2026-11-10" },
   "agents/voice-note": { publishedAt: "2026-11-25", updatedAt: "2026-11-30" },
   "agents/ai-composer": { publishedAt: "2026-12-08", updatedAt: "2026-12-08" },
+  "agents/ai-reasoning": { publishedAt: "2026-12-08", updatedAt: "2026-12-08" },
   "agents/ai-chat": { publishedAt: "2026-12-08", updatedAt: "2026-12-08" },
   "agents/context-meter": { publishedAt: "2026-11-29", updatedAt: "2026-11-30" },
   "motion/sortable-stack": { publishedAt: "2026-10-02", updatedAt: "2026-11-10" },

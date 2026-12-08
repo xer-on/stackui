@@ -2385,6 +2385,34 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
       },
     ],
   },
+  "ai-reasoning": {
+    overview:
+      "AI Reasoning is a thinking block for AI apps, built with Framer Motion. While a model works, its thoughts, web searches and page reads stream in oldest first under a header that counts the seconds; the newest step is the live one, so its text shimmers and a comet circles its mark. When the run ends the chain folds a beat later into a line that says how long it thought and how many lookups it made, and the reply fades in under it. Pages a search found sit under the query as chips that keep a colour per site. Pass the steps and the streaming flag from your AI SDK parts, or leave the steps out and a demo run plays.",
+    useWhen: [
+      "An agent reply should show what the model thought and looked up before the answer arrives.",
+      "A chat UI needs the reasoning folded away once the answer is in, and one click to read it again.",
+      "Streamed reasoning and tool parts need one timeline with the live step marked.",
+    ],
+    accessibility:
+      "In a finished run the header is a real button carrying aria-expanded and aria-controls on the chain it folds, so the log reopens from the keyboard. While the model thinks the header is a plain status line with no fold control, and a separate status region announces the run starting and then how long it took, so the ticking count is never read out. The chain is an ordered list, and source chips are links that open in a new tab. With reduced motion the spark stops turning, the comet and the shimmering sweep stay still, and rows appear in place.",
+    faq: [
+      {
+        question: "Where do the steps come from?",
+        answer:
+          "Pass a ReasoningStep array in oldest-first order. Each step is a thought, or a search or read tool call, with its own id. Set streaming while more are arriving: the last step is drawn as the live one.",
+      },
+      {
+        question: "Does it measure the time itself?",
+        answer:
+          "Yes. It counts from the moment streaming turns true and keeps the final figure. For a reply that was already finished when it mounted, pass seconds instead.",
+      },
+      {
+        question: "Can the labels be translated?",
+        answer:
+          "Every built-in string goes through useMessages: pass labels for one instance, or a LocaleProvider for the whole app.",
+      },
+    ],
+  },
   "ai-chat": {
     overview:
       "AI Chat is a complete React chat surface for AI apps, built with Framer Motion. It draws the conversation as turns: a person's message, then the replies it got. Sending a message pins that turn to the top of the viewport and gives it the viewport's height, so the reply streams into space that is already there and nothing under the reader's eyes moves. While a reply arrives, new words fade in as they come and a small dot pulses at the end; when it settles, copy, rate and retry fade in under it. A pill appears when the reader has scrolled away and widens to say a new reply is being written. The composer grows with the text, Enter sends and Shift+Enter adds a line, and the send control becomes Stop while a reply runs. Pass messages and status from the AI SDK's useChat; leave them out and the component runs a demo conversation of its own.",

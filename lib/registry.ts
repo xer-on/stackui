@@ -2257,6 +2257,22 @@ export const registry: CategoryEntry[] = [
         ],
       },
       {
+        slug: "ai-reasoning",
+        name: "AI Reasoning",
+        description:
+          "A thinking block for agent replies: the model's thoughts, searches and page reads stream in under a header that counts the seconds, the chain folds into a summary line when the run ends, and the answer is revealed under it. Sources a search found render as chips.",
+        file: "components/agents/ai-reasoning.tsx",
+        launchedAt: "2026-12-08",
+        keywords: [
+          "AI reasoning React",
+          "thinking block component",
+          "LLM reasoning UI",
+          "agent reasoning steps",
+          "streaming thought process",
+          "AI search sources chips",
+        ],
+      },
+      {
         slug: "ai-chat",
         name: "AI Chat",
         description:

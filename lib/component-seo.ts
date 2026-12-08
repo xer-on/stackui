@@ -419,6 +419,11 @@ export const componentSeo: Record<string, ComponentSeo> = {
     description:
       "Free React chat composer with @-mentioned context tokens, removable chips, a model picker, file attach and a token budget bar. Motion, Base UI, shadcn install.",
   },
+  "ai-reasoning": {
+    title: "React AI Reasoning Block for Agent Replies",
+    description:
+      "Free React component that streams an agent's reasoning steps and web searches under a live timer, folds into a summary, then shows the reply. Install with shadcn.",
+  },
   "ai-chat": {
     title: "React AI Chat Component for Streaming Replies",
     description:
