@@ -175,7 +175,7 @@ export const componentSummaries: Record<string, string> = {
   "message-scroller":
     "A chat viewport that follows streaming output until you scroll away.",
   "prompt-input":
-    "An auto-growing prompt box with model choice and send and stop states.",
+    "Agent prompt boxes with model choice, slash commands, reasoning and files.",
   "todo-list":
     "An agent's task plan with morphing status marks and a done count.",
   "code-block":

@@ -2607,14 +2607,15 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
 
   "prompt-input": {
     overview:
-      "Prompt Input is an AI chat composer for React. The textarea grows with the prompt between minRows and maxRows, Enter sends and Shift plus Enter adds a line, and the send button swaps into a stop button while a response is loading, with a thin arc circling it while the agent works. It can show a model menu and an add menu built on the stackui Dropdown Menu, and slash commands: typing / at the start of a word lists your commands above the input, filtered as you type, and picking one writes it into the prompt. Icon swaps are animated by Framer Motion.",
+      "Prompt Input is an AI chat composer for React. The textarea grows with the prompt between minRows and maxRows, Enter sends and Shift plus Enter adds a line, and the send button swaps into a stop button while a response is loading, with a thin arc circling it while the agent works. It can show a model menu and an add menu built on the stackui Dropdown Menu, and slash commands: typing / at the start of a word lists your commands above the input, filtered as you type, and picking one writes it into the prompt. Icon swaps are animated by Framer Motion. The page ships two files: Prompt Input, this composer, and AI Prompt, which keeps the growth, slash list and send to stop swap and adds a reasoning picker, an optional promo line, slash commands that become removable pills, and attachments picked with the paperclip, dropped or pasted.",
     useWhen: [
       "An AI chat app needs a message box with a model selector and a send or stop button.",
       "An agent workspace needs an actions menu to attach files, add context or pick a tool before sending.",
       "A coding assistant needs a multiline prompt field that grows with the instruction instead of scrolling a single line.",
+      "The box should also own the reasoning level and show attachments as chips before they are sent, which is the AI Prompt variant.",
     ],
     accessibility:
-      "The composer is a form with a labeled textarea (\"Prompt\" by default), and the send, stop and actions buttons have labels such as \"Send prompt\", \"Stop generating\" and \"Add to prompt\". Enter submits only when the prompt is not empty and ignores Enter during IME composition, so typing in languages like Japanese or Chinese does not send early. After sending, focus returns to the textarea. While the slash command list is open, focus stays in the textarea: the arrow keys move through the commands, Enter or Tab picks one and Escape closes the list, and the textarea points at the highlighted command with aria-activedescendant. With reduced motion enabled, the send and stop swap and the plus icon rotation happen without movement.",
+      "The composer is a form with a labeled textarea (\"Prompt\" by default), and the send, stop and actions buttons have labels such as \"Send prompt\", \"Stop generating\" and \"Add to prompt\". Enter submits only when the prompt is not empty and ignores Enter during IME composition, so typing in languages like Japanese or Chinese does not send early. After sending, focus returns to the textarea. While the slash command list is open, focus stays in the textarea: the arrow keys move through the commands, Enter or Tab picks one and Escape closes the list, and the textarea points at the highlighted command with aria-activedescendant. With reduced motion enabled, the send and stop swap and the plus icon rotation happen without movement. In the AI Prompt variant the paperclip is a labeled file input rather than an unlabeled icon, every attachment gets a remove button named after its file, and the reasoning trigger is a real button whose menu carries the level in use.",
     faq: [
       {
         question: "How do I build a ChatGPT style prompt input in React?",
@@ -2630,6 +2631,11 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
         question: "How do I add a model picker and actions?",
         answer:
           "Pass models as value and label pairs with model or defaultModel and onModelChange. Pass actions with onAction to show the plus menu, and leadingAction for any extra control.",
+      },
+      {
+        question: "How do files and reasoning levels work?",
+        answer:
+          "The AI Prompt variant takes files three ways: the paperclip opens a picker, dropping them on the box adds them, and pasting adds them too. Chips show a preview for images and the size for everything else, and the list reaches onSubmit along with the model and the reasoning level picked from the bars.",
       },
     ],
   },

@@ -22,6 +22,7 @@ import {
   MessageBubbleContent,
 } from "@/components/agents/message-bubble";
 import { MessageScroller } from "@/components/agents/message-scroller";
+import { AIPrompt } from "@/components/agents/ai-prompt";
 import { PromptInput } from "@/components/agents/prompt-input";
 import { StreamingResponse } from "@/components/agents/streaming-response";
 import { TodoList } from "@/components/agents/todo-list";
@@ -252,6 +253,20 @@ const cases: Array<[name: string, render: () => ReactElement]> = [
           { value: "claude-sonnet-4", label: "Claude Sonnet 4" },
         ]}
         defaultModel="gpt-5.2"
+        onSubmit={() => {}}
+      />
+    ),
+  ],
+  [
+    "AIPrompt",
+    () => (
+      <AIPrompt
+        models={[
+          { value: "gpt-5.2", label: "GPT-5.2", efforts: ["Low", "High"] },
+          { value: "claude-sonnet-4", label: "Claude Sonnet 4" },
+        ]}
+        commands={[{ value: "review", label: "Review", description: "Check the open changes" }]}
+        promo={{ text: "Code execution is on for this thread.", action: "Configure" }}
         onSubmit={() => {}}
       />
     ),

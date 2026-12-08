@@ -2229,7 +2229,7 @@ export const registry: CategoryEntry[] = [
         name: "Prompt Input",
         guide: agentGuides["prompt-input"],
         description:
-          "An auto-growing agent composer with prompt actions, model selection, keyboard submission, and animated send and stop states.",
+          "Prompt boxes for agent apps: an auto-growing composer with prompt actions, model selection, keyboard submission and animated send and stop states, plus an AI Prompt variant that adds reasoning levels, slash commands as removable pills and files attached by picking, dropping or pasting.",
         file: "components/agents/prompt-input.tsx",
         launchedAt: "2026-08-03",
         keywords: [
@@ -2239,6 +2239,32 @@ export const registry: CategoryEntry[] = [
           "agent input UI",
           "AI textarea React",
           "LLM model picker",
+          "prompt input with file attachments",
+          "reasoning effort selector",
+        ],
+        examples: [
+          {
+            slug: "default",
+            name: "Prompt Input",
+            description:
+              "An auto-growing composer with action and model menus, slash commands, keyboard submission, and animated send and stop states.",
+            installSlug: "prompt-input",
+            file: "components/agents/prompt-input.tsx",
+            previewKey: "agents/prompt-input",
+            previewFile: "components/previews/agents/prompt-input.preview.tsx",
+          },
+          {
+            slug: "ai",
+            name: "AI Prompt",
+            description:
+              "A prompt box with a model picker, reasoning levels, slash commands as removable pills and files attached by picking, dropping or pasting, with a promo line and a send control that becomes Stop.",
+            launchedAt: "2026-12-08",
+            installSlug: "ai-prompt",
+            file: "components/agents/ai-prompt.tsx",
+            previewKey: "agents/ai-prompt",
+            previewFile: "components/previews/agents/ai-prompt.preview.tsx",
+            usageFile: "components/previews/agents/ai-prompt.usage.tsx",
+          },
         ],
       },
       {

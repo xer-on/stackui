@@ -54,6 +54,9 @@ export const previews: Record<string, ComponentType> = {
   "agents/ai-reasoning": dynamic(() =>
     import("./agents/ai-reasoning.preview").then((m) => m.AIReasoningPreview),
   ),
+  "agents/ai-prompt": dynamic(() =>
+    import("./agents/ai-prompt.preview").then((m) => m.AiPromptPreview),
+  ),
   "agents/todo-list-rail": dynamic(() =>
     import("./agents/todo-list-rail.preview").then((m) => m.PlanRailPreview),
   ),

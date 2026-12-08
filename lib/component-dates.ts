@@ -214,7 +214,7 @@ const COMPONENT_DATES = {
   },
   "agents/prompt-input": {
     publishedAt: "2026-08-02",
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-08",
   },
   "agents/tool-result": {
     publishedAt: "2026-08-01",

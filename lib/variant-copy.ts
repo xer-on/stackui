@@ -388,6 +388,21 @@ export const variantCopy: Record<string, VariantCopy> = {
       "Free React 404 page styled as a terminal that types a failed cd command and a 404 status, with a blinking caret. Framer Motion, shadcn install.",
     summary: "A terminal that types out a failed command and a 404 status.",
   },
+  // Prompt Input
+  "prompt-input": {
+    name: "Prompt Input",
+    title: "AI Prompt Input Component for React Chat",
+    description:
+      "Auto-growing React chat input for AI apps with a model picker, actions menu, Enter to send and animated send and stop states. Free source, shadcn install.",
+    summary: "An auto-growing agent composer with model, action and slash menus.",
+  },
+  "ai-prompt": {
+    name: "AI Prompt",
+    title: "React AI Prompt Box with Models and Slash Commands",
+    description:
+      "Free React agent prompt box: model and reasoning pickers, slash commands as pills, file chips by pick, drop or paste, and a send that becomes Stop. shadcn install.",
+    summary: "An agent prompt box with model, reasoning, slash commands and files.",
+  },
   // Todo List
   "todo-list": {
     name: "Todo List",
