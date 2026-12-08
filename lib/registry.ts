@@ -2262,6 +2262,7 @@ export const registry: CategoryEntry[] = [
         description:
           "A thinking block for agent replies: the model's thoughts, searches and page reads stream in under a header that counts the seconds, the chain folds into a summary line when the run ends, and the answer is revealed under it. Sources a search found render as chips.",
         file: "components/agents/ai-reasoning.tsx",
+        usageFile: "components/previews/agents/ai-reasoning.usage.tsx",
         launchedAt: "2026-12-08",
         keywords: [
           "AI reasoning React",
@@ -2296,6 +2297,7 @@ export const registry: CategoryEntry[] = [
         description:
           "A collapsible agent task plan with morphing status marks, a completion count, compact metadata, and smooth list updates.",
         file: "components/agents/todo-list.tsx",
+        extraFiles: ["components/agents/todo-list-rail.tsx"],
         launchedAt: "2026-08-03",
         keywords: [
           "AI agent todo list React",
@@ -2304,6 +2306,29 @@ export const registry: CategoryEntry[] = [
           "AI checklist React",
           "streaming todo list",
           "agent workflow status",
+        ],
+        examples: [
+          {
+            slug: "list",
+            name: "Todo List",
+            description:
+              "A checklist whose status marks morph in place while the list settles and the card folds when the work is done.",
+            installSlug: "todo-list",
+            file: "components/agents/todo-list.tsx",
+            previewKey: "agents/todo-list",
+            previewFile: "components/previews/agents/todo-list.preview.tsx",
+          },
+          {
+            slug: "rail",
+            name: "Plan Rail",
+            description:
+              "A step-by-step plan rail: a bar per step fills as the work starts, a numbered timeline marks the live step with a spinner and shimmering title, and the card folds when the plan finishes or stops.",
+            installSlug: "todo-list-rail",
+            file: "components/agents/todo-list-rail.tsx",
+            previewKey: "agents/todo-list-rail",
+            previewFile: "components/previews/agents/todo-list-rail.preview.tsx",
+            usageFile: "components/previews/agents/todo-list-rail.usage.tsx",
+          },
         ],
       },
       {

@@ -388,4 +388,19 @@ export const variantCopy: Record<string, VariantCopy> = {
       "Free React 404 page styled as a terminal that types a failed cd command and a 404 status, with a blinking caret. Framer Motion, shadcn install.",
     summary: "A terminal that types out a failed command and a 404 status.",
   },
+  // Todo List
+  "todo-list": {
+    name: "Todo List",
+    title: "React Agent Todo List with Morphing Status Marks",
+    description:
+      "Free React todo list for agent runs: status marks morph in place, rows settle smoothly, and the card folds once the work is done. Framer Motion, shadcn install.",
+    summary: "An agent's task list whose status marks morph in place.",
+  },
+  "todo-list-rail": {
+    name: "Plan Rail",
+    title: "React Agent Plan Rail with Step Progress Bars",
+    description:
+      "Free React plan rail: a bar fills per step as work starts, a numbered timeline marks the live step, and the card folds when the plan ends. shadcn install.",
+    summary: "A step-by-step plan rail with a bar that fills per step.",
+  },
 };

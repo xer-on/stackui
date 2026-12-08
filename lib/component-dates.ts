@@ -210,7 +210,7 @@ const COMPONENT_DATES = {
   },
   "agents/todo-list": {
     publishedAt: "2026-08-02",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-08",
   },
   "agents/prompt-input": {
     publishedAt: "2026-08-02",

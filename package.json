@@ -53,6 +53,7 @@
     "use-intl": "^4.14.9"
   },
   "devDependencies": {
+    "@ai-sdk/react": "^2",
     "@biomejs/biome": "^2.4.16",
     "@cloudflare/workers-types": "^5.20261110.1",
     "@formatjs/icu-messageformat-parser": "^3.5.22",
@@ -67,6 +68,7 @@
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "ai": "^5",
     "jest-axe": "^10.0.0",
     "react-docgen-typescript": "^2.4.0",
     "satori": "^0.63.2",
