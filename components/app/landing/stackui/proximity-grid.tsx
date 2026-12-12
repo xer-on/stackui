@@ -18,11 +18,11 @@ export interface ProximityGridProps {
   cellSize?: number;
   /** Gap between cells in pixels. Default: 4. */
   gap?: number;
-  /** Corner radius style a lit cell reaches. Default: "rounded". */
+  /** Corner radius style the tiles reach when the surface opens. Default: "rounded". */
   radius?: GridCellRadius;
   /** Cursor response radius, measured in cells. Default: 4. */
   proximity?: number;
-  /** How far a lit cell shrinks inward, as a percentage. Default: 6. */
+  /** How far each tile shrinks inward when the surface opens, as a percentage. Default: 6. */
   inset?: number;
   className?: string;
   children?: ReactNode;
@@ -71,11 +71,17 @@ const GridCell = memo(function GridCell({
     return proximity * proximity * (3 - 2 * proximity) * active;
   });
 
+  // The surface comes apart before it lights up: the gaps and corners open
+  // with the hover spring, then the tiles brighten behind that opening, so the
+  // grid seems to rise out of the flat panel and the proximity pass follows.
   const clipPath = useTransform(
-    influence,
-    (value) => `inset(${value * inset}% round ${value * maxCornerRadius}px)`,
+    pointerActive,
+    (open) => `inset(${open * inset}% round ${open * maxCornerRadius}px)`,
   );
-  const opacity = useTransform(influence, [0, 1], [0.45, 1]);
+  const opacity = useTransform(() => {
+    const open = pointerActive.get();
+    return open * open * (0.45 + 0.55 * influence.get());
+  });
 
   return (
     <motion.div
@@ -86,9 +92,11 @@ const GridCell = memo(function GridCell({
 });
 
 /**
- * A full-bleed grid of cells that light up and round off as the cursor comes
- * near, then fall back to a faint static texture. Decorative: the cells never
- * take pointer events, the container only listens so children stay clickable.
+ * A full-bleed grid of cells on a flat surface. When the pointer enters, the
+ * surface splits into tiles (space opens between them) and the cells nearest
+ * the cursor light up; leaving merges it back into one flat panel. Decorative:
+ * the cells never take pointer events, the container only listens so children
+ * stay clickable.
  */
 export function ProximityGrid({
   children,
