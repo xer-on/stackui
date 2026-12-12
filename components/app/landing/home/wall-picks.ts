@@ -4,43 +4,35 @@ import { variantCopy } from "@/lib/variant-copy";
 import { variantPath } from "@/lib/variant-pages";
 import { newEntries } from "./landing-data";
 
-/** How a tile is played with; the wall's filter chips. */
-export const WALL_TAGS = ["hover", "press", "drag", "type", "loading", "sound"] as const;
-export type WallTag = (typeof WALL_TAGS)[number];
-
 type WallPick = {
   category: string;
   slug: string;
   /** A variant's example slug, for a page split into variant pages. */
   variant?: string;
-  tags: WallTag[];
   /** Tile height in grid rows. */
   rows: 2 | 3;
   /** A small control (a button, a rating) shown larger in its tile. */
   small?: boolean;
 };
 
-/**
- * The landing wall: components that are fun to touch, each tagged by how you
- * play with it. Sound is only for components that make sound.
- */
+/** The landing wall: components that are fun to touch. */
 const PICKS: WallPick[] = [
-  { category: "motion", slug: "before-after-slider", tags: ["drag"], rows: 3 },
-  { category: "motion", slug: "button", variant: "magnetic", tags: ["hover"], rows: 2, small: true },
-  { category: "blocks", slug: "bloom-menu", tags: ["press"], rows: 3 },
-  { category: "blocks", slug: "otp-input", tags: ["type"], rows: 2 },
-  { category: "blocks", slug: "card-folder", tags: ["hover", "press"], rows: 2 },
-  { category: "motion", slug: "wheel-picker", tags: ["drag", "sound"], rows: 3 },
-  { category: "micro-interactions", slug: "like-button", tags: ["press", "sound"], rows: 2, small: true },
-  { category: "motion", slug: "color-picker", tags: ["drag"], rows: 3 },
-  { category: "micro-interactions", slug: "download-button", tags: ["press", "loading", "sound"], rows: 2, small: true },
-  { category: "blocks", slug: "dynamic-island", tags: ["press", "loading"], rows: 2 },
-  { category: "agents", slug: "prompt-input", tags: ["type", "loading"], rows: 2 },
-  { category: "blocks", slug: "project-folder", tags: ["hover"], rows: 3 },
-  { category: "motion", slug: "range-slider", variant: "wave", tags: ["drag", "sound"], rows: 2 },
-  { category: "micro-interactions", slug: "send-button", tags: ["press", "loading", "sound"], rows: 2, small: true },
-  { category: "micro-interactions", slug: "star-rating", tags: ["hover", "press", "sound"], rows: 2, small: true },
-  { category: "motion", slug: "bookshelf", tags: ["press", "sound"], rows: 3 },
+  { category: "motion", slug: "before-after-slider", rows: 3 },
+  { category: "motion", slug: "button", variant: "magnetic", rows: 2, small: true },
+  { category: "blocks", slug: "bloom-menu", rows: 3 },
+  { category: "blocks", slug: "otp-input", rows: 2 },
+  { category: "blocks", slug: "card-folder", rows: 2 },
+  { category: "motion", slug: "wheel-picker", rows: 3 },
+  { category: "micro-interactions", slug: "like-button", rows: 2, small: true },
+  { category: "motion", slug: "color-picker", rows: 3 },
+  { category: "micro-interactions", slug: "download-button", rows: 2, small: true },
+  { category: "blocks", slug: "dynamic-island", rows: 2 },
+  { category: "agents", slug: "prompt-input", rows: 2 },
+  { category: "blocks", slug: "project-folder", rows: 3 },
+  { category: "motion", slug: "range-slider", variant: "wave", rows: 2 },
+  { category: "micro-interactions", slug: "send-button", rows: 2, small: true },
+  { category: "micro-interactions", slug: "star-rating", rows: 2, small: true },
+  { category: "motion", slug: "bookshelf", rows: 3 },
 ];
 
 export type WallTile = {
@@ -48,7 +40,6 @@ export type WallTile = {
   name: string;
   href: string;
   previewKey: string;
-  tags: WallTag[];
   rows: 2 | 3;
   small: boolean;
 };
@@ -73,7 +64,6 @@ export function wallTiles(source: CategoryEntry[]): WallTile[] {
       href: componentPath(entry.category, entry.component.slug),
       previewKey:
         entry.previewKey ?? entry.component.examples?.[0]?.previewKey ?? `${entry.category}/${entry.component.slug}`,
-      tags: pick?.tags ?? [],
       rows: pick?.rows ?? 3,
       small: pick?.small ?? false,
     });
@@ -97,7 +87,6 @@ export function wallTiles(source: CategoryEntry[]): WallTile[] {
         ? variantPath(pick.category, component.slug, example.slug)
         : componentPath(pick.category, component.slug),
       previewKey: example?.previewKey ?? `${pick.category}/${component.slug}`,
-      tags: pick.tags,
       rows: pick.rows,
       small: pick.small ?? false,
     });

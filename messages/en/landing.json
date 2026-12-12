@@ -1,44 +1,47 @@
 {
   "hero": {
-    "headline": "Animated components for React",
+    "badgePhrases": [
+      "Production-ready components 🐼",
+      "New drops every week 🔥",
+      "Open-source & MIT licensed 🗿",
+      "Copy, paste, ship — it's yours 🦄",
+      "Built for React & Tailwind 🚀"
+    ],
+    "packageManager": "Change package manager",
+    "headline": "Ship your ideas faster",
+    "headlineWith": "with",
+    "headlineUi": "Stack UI",
     "subtitle": "Copy-paste components built with Framer Motion and Tailwind CSS. Install one with the shadcn CLI and the source is yours.",
-    "browseComponents": "Browse components",
-    "opensInNewTab": "(opens in a new tab)",
-    "libraryCount": "<num>{count}</num> <muted>{library}</muted><sr> components</sr>",
-    "categoriesLabel": "Browse by category"
+    "browseComponents": "Browse components"
   },
-  "home": {
-    "worksWith": "Works with",
-    "wall": {
-      "title": "Play with it.",
-      "titleMuted": "Every tile is the real component, running live.",
-      "browseAll": "Browse all components",
-      "filterLabel": "Filter by interaction",
-      "filters": {
-        "all": "All",
-        "hover": "Hover",
-        "press": "Press",
-        "drag": "Drag",
-        "type": "Type",
-        "loading": "Loading",
-        "sound": "Sound"
-      }
+  "registry": {
+    "badge": "Components",
+    "title": "Component Registry",
+    "subtitle": "Explore animated primitives, tactile controls, and agent-facing components built with Motion and Tailwind CSS.",
+    "explore": "Explore all components",
+    "stats": {
+      "components": "components",
+      "installable": "installable items",
+      "previews": "live previews",
+      "categories": "categories",
+      "license": "license"
     }
   },
   "card": {
-    "view": "View {name}"
+    "view": "View {name}",
+    "favorite": "Save {name} to favorites",
+    "unfavorite": "Remove {name} from favorites"
   },
-  "faq": {
-    "title": "A few things to know.",
-    "titleMuted": "Short answers to what people ask first.",
-    "free": {
-      "question": "Is stackui free for commercial projects?",
-      "answer": "Yes. The stackui library is MIT licensed, including commercial use and modification. Keep the copyright and license notice in copies or substantial portions of the source."
-    },
-    "install": {
-      "question": "How do I install a component?",
-      "answer": "Open a component page and copy its shadcn CLI command, such as <code>{command}</code>. You can also use npm, pnpm, or yarn, or copy the source from the Manual tab."
-    }
+  "dock": {
+    "label": "Landing page tools",
+    "theme": "Theme: {theme} (click to switch)",
+    "favorites": "Favorites",
+    "openFavorites": "Open favorites ({count})",
+    "favoritesTitle": "Favorites",
+    "favoritesEmpty": "No favorites yet. A heart on any component card saves it here.",
+    "clear": "Clear all",
+    "close": "Close",
+    "packageManager": "Package manager: {name}",
+    "packageManagerTitle": "Package manager"
   }
 }
-

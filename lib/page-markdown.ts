@@ -73,6 +73,34 @@ export function themesMarkdown() {
   return page("/themes", copy.meta.title, copy.meta.description, body);
 }
 
+/** /tools/mojis: the moji studio, its views and the component behind it. */
+export function mojisMarkdown() {
+  const copy = messages.Pages.mojis;
+  const body = [
+    copy.stage.description,
+    "",
+    `- Views: ${copy.studio.gallery}, ${copy.studio.stage}`,
+    `- Controls: ${copy.panel.shape}, ${copy.panel.expression}, ${copy.panel.background}, ${copy.panel.size}, ${copy.panel.motion}, ${copy.panel.wobble}, ${copy.panel.hover}, ${copy.panel.click}`,
+    "- Install: `npx shadcn@latest add @stackui/moji`",
+    "- Docs: [Moji](/components/moji.md)",
+  ];
+  return page("/tools/mojis", copy.meta.title, copy.meta.description, body);
+}
+
+/** /tools/avatars: the avatar studio, its views and the component behind it. */
+export function avatarsMarkdown() {
+  const copy = messages.Pages.avatars;
+  const body = [
+    copy.stage.description,
+    "",
+    `- Views: ${copy.studio.gallery}, ${copy.studio.stage}`,
+    `- Controls: ${copy.panel.variant}, ${copy.panel.effect}, ${copy.panel.circle}, ${copy.panel.size}, ${copy.panel.motion}`,
+    "- Install: `npx shadcn@latest add @stackui/avatar`",
+    "- Docs: [Avatar](/components/avatar.md)",
+  ];
+  return page("/tools/avatars", copy.meta.title, copy.meta.description, body);
+}
+
 /** /playground: each motion type it teaches. */
 export function playgroundMarkdown() {
   const copy = messages.Pages.playground;

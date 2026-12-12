@@ -15,6 +15,16 @@ export const SEO_DESCRIPTION_MAX = 165;
 
 export const componentSeo: Record<string, ComponentSeo> = {
   // Components
+  avatar: {
+    title: "React Avatar Component: 21 Procedural SVG Avatars",
+    description:
+      "Seed-driven React avatar drawn as inline SVG: 21 variants across gradient, fluid, classic and paletteless families, generated palettes and optional animation.",
+  },
+  moji: {
+    title: "React Emoji Avatar: Generative SVG Faces from a Seed",
+    description:
+      "Seed-driven React avatar drawn as inline SVG: 22 shapes, 22 expressions, 6 generative backgrounds, blinking and gaze drift with reduced motion. shadcn install.",
+  },
   timeline: {
     title: "React Timeline Component: Animated and Draggable",
     description:
@@ -555,6 +565,11 @@ export const componentSeo: Record<string, ComponentSeo> = {
     title: "Flight Seat Selection Map for React",
     description:
       "React airline seat picker with rows, aisles, exit rows, taken, extra legroom and premium seats, multiple passengers and prices. Free, shadcn install.",
+  },
+  "service-bento": {
+    title: "Animated Service Bento Grid for React",
+    description:
+      "React three-panel plan showcase with rotating brand tiles, an invoice card that flips to the original price and a pause toggle. Free source, shadcn install.",
   },
   "availability-scheduler": {
     title: "Weekly Availability Scheduler for React",

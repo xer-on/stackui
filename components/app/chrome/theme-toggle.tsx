@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { useTheme } from "next-themes";
 import { type ComponentProps, useEffect, useState } from "react";
@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
 const THEMES = [
   { value: "light", label: "light", icon: Sun },
   { value: "dark", label: "dark", icon: Moon },
-  { value: "system", label: "system", icon: Monitor },
 ] as const;
 
 /**
@@ -29,15 +28,15 @@ function TriggerButton({
   theme,
   label,
   ...props
-}: ComponentProps<"button"> & { theme: string | undefined; label: string }) {
-  const Icon = THEMES.find((item) => item.value === theme)?.icon ?? Monitor;
+}: ComponentProps<"button"> & { theme: string; label: string }) {
+  const Icon = THEMES.find((item) => item.value === theme)?.icon ?? Moon;
   return (
     <DropdownMenuTrigger>
       <button
         type="button"
         aria-label={label}
         {...props}
-        className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground"
+        className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:border-border-strong data-[state=open]:text-foreground"
       >
         <Icon aria-hidden="true" className="size-4" />
       </button>
@@ -45,15 +44,15 @@ function TriggerButton({
   );
 }
 
-/** One icon button that opens a Light, Dark and System menu. */
+/** One icon button that opens a Light and Dark menu. */
 export function ThemeToggle({ className }: { className?: string }) {
   const t = useTranslations("Chrome.theme");
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  // The stored theme is unknown until mount; System stands in so the server
-  // and first client render match.
-  const current = mounted ? (theme ?? "system") : "system";
+  // The stored theme is unknown until mount; the site's dark default stands in
+  // so the server and first client render match.
+  const current: "light" | "dark" = mounted && resolvedTheme === "light" ? "light" : "dark";
 
   return (
     <div className={cn("inline-flex", className)}>

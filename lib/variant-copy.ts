@@ -403,6 +403,13 @@ export const variantCopy: Record<string, VariantCopy> = {
       "Free React agent prompt box: model and reasoning pickers, slash commands as pills, file chips by pick, drop or paste, and a send that becomes Stop. shadcn install.",
     summary: "An agent prompt box with model, reasoning, slash commands and files.",
   },
+  "ai-prompt-search": {
+    name: "AI Prompt Search",
+    title: "React Agent Search Bar with Web Search Toggle",
+    description:
+      "Free React agent search bar: one line, an agent menu and a web search toggle, Enter to run and a send control that becomes Stop. Framer Motion, shadcn install.",
+    summary: "A one-line agent search bar with an agent menu and web search.",
+  },
   // Todo List
   "todo-list": {
     name: "Todo List",
@@ -417,5 +424,20 @@ export const variantCopy: Record<string, VariantCopy> = {
     description:
       "Free React plan rail: a bar fills per step as work starts, a numbered timeline marks the live step, and the card folds when the plan ends. shadcn install.",
     summary: "A step-by-step plan rail with a bar that fills per step.",
+  },
+  // Tool Approval
+  "tool-approval": {
+    name: "Approval Card",
+    title: "React Agent Tool Approval Card",
+    description:
+      "Free React approval card for agent calls: review parameters, allow once, remember access or deny, with an animated status and a details disclosure. shadcn install.",
+    summary: "A card that allows, remembers or denies an agent tool call.",
+  },
+  "tool-approval-queue": {
+    name: "Approval Queue",
+    title: "React Agent Tool Approval Queue with Trace",
+    description:
+      "Free React approval queue for agent calls: the pending call asks in a card, decided calls fold into a trace, and destructive ones need a held Allow. shadcn install.",
+    summary: "Pending calls ask in a card; decided calls fold into a trace.",
   },
 };

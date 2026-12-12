@@ -97,6 +97,8 @@ type Redirect = { source: string; destination: string };
  */
 const REDIRECTS: Redirect[] = [
   { source: "/favicon.ico", destination: "/stackui-mark.png" },
+  { source: "/moji", destination: "/tools/mojis" },
+  { source: "/moji.md", destination: "/tools/mojis.md" },
   { source: "/components", destination: "/components/motion" },
   { source: "/components/charts", destination: "/charts" },
   { source: "/components/charts/*", destination: "/charts/:splat" },

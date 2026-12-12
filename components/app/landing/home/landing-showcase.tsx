@@ -1,111 +1,89 @@
-import {
-  ArrowRight,
-  AudioLines,
-  Bot,
-  ChartLine,
-  Layers,
-  LayoutGrid,
-  type LucideIcon,
-  MousePointerClick,
-} from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { ClaudeIcon, OpenAIIcon, ShadcnIcon, V0Icon } from "@/components/app/brand-icons";
+import { FrostBlurred } from "@/components/app/chrome/frost-blurred";
 import { SiteFooter } from "@/components/app/chrome/site-footer";
-import { HeroEyebrow } from "@/components/app/landing/hero-eyebrow";
-import { categoryPath } from "@/lib/component-paths";
-import { Link } from "@/lib/navigation";
-import { findCategory, registry } from "@/lib/registry";
-import { cn } from "@/lib/utils";
-import { FaqList } from "./faq-list";
+import { SpaceHero } from "@/components/app/landing/stackui/hero";
+import { LandingDock } from "@/components/app/landing/stackui/landing-dock";
+import { FavoritesProvider } from "@/lib/favorites";
+import { PackageManagerProvider } from "@/lib/package-manager";
+import { allComponents, INSTALLABLE_COUNT, registry } from "@/lib/registry";
 import { LandingButton } from "./landing-button";
-import { WEB_COUNT } from "./landing-data";
-import { LiveWall } from "./live-wall";
+import { LiveTile } from "./live-tile";
 import { wallTiles } from "./wall-picks";
 
-/** The category chips under the headline. */
-const HERO_CATEGORIES: { slug: string; icon: LucideIcon }[] = [
-  { slug: "motion", icon: Layers },
-  { slug: "agents", icon: Bot },
-  { slug: "blocks", icon: LayoutGrid },
-  { slug: "charts", icon: ChartLine },
-  { slug: "micro-interactions", icon: MousePointerClick },
-  { slug: "sounds", icon: AudioLines },
-];
-
-/** Tools stackui installs into: the shadcn CLI and the agents that read its registry. */
-const WORKS_WITH: { name: string; icon: ComponentType<SVGProps<SVGSVGElement>>; className?: string }[] = [
-  { name: "shadcn", icon: ShadcnIcon },
-  { name: "Claude Code", icon: ClaudeIcon },
-  { name: "Codex", icon: OpenAIIcon },
-  { name: "v0", icon: V0Icon, className: "w-5" },
-];
-
 /**
- * The home page. A left-aligned hero, then a wall of live components to play
- * with, filtered by interaction.
+ * The home page: the landing hero, then the registry as a bento of live
+ * components with the catalog's numbers under it.
  */
 export function LandingShowcase() {
   const t = useTranslations("Landing");
   const tiles = wallTiles(registry);
+  const stats = [
+    { value: allComponents().length, label: t("registry.stats.components") },
+    { value: INSTALLABLE_COUNT, label: t("registry.stats.installable") },
+    {
+      value: registry.flatMap((c) => c.components).reduce((n, c) => n + (c.examples?.length ?? 0), 0),
+      label: t("registry.stats.previews"),
+    },
+    { value: registry.length, label: t("registry.stats.categories") },
+    { value: "MIT", label: t("registry.stats.license") },
+  ];
 
   return (
-    <div className="relative">
-      {/* Left-aligned on the wall's container, so the hero and the wall
-          share one left edge. The headline and the pitch split the row. */}
-      <section className="mx-auto max-w-6xl px-4 pt-14 sm:pt-20">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-10">
-          <div className="min-w-0">
-            <HeroEyebrow count={WEB_COUNT} />
-            <h1 className="mt-4 max-w-2xl text-balance text-[2.25rem] font-medium leading-[1.08] tracking-tight sm:text-5xl">
-              {t("hero.headline")}
-            </h1>
-            <nav aria-label={t("hero.categoriesLabel")} className="mt-5">
-              <ul className="flex flex-wrap gap-1">
-                {HERO_CATEGORIES.map(({ slug, icon: Icon }) => (
-                  <li key={slug}>
-                    <Link
-                      href={categoryPath(slug)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      <Icon aria-hidden="true" className="size-3.5" />
-                      {findCategory(slug)?.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+    <PackageManagerProvider>
+      <FavoritesProvider>
+        <div className="relative">
+          <SpaceHero />
 
-          <div className="min-w-0">
-            <p className="text-pretty text-sm leading-6 text-muted-foreground">
-              {t("hero.subtitle")}
+          <section
+            aria-labelledby="landing-registry"
+            className="mx-auto mt-24 max-w-7xl px-4 text-center sm:px-6"
+          >
+            <span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
+              {t("registry.badge")}
+            </span>
+            <h2
+              id="landing-registry"
+              className="mt-4 text-[34px] font-semibold tracking-tight sm:text-[46px] md:text-[54px]"
+            >
+              {t("registry.title")}
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-balance text-sm text-muted-foreground sm:text-base">
+              {t("registry.subtitle")}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+
+            {/* Bento of real components, playable in place: the grid rows carry the
+                reference card's height. */}
+            <div className="mt-8 grid grid-flow-dense grid-cols-1 gap-4 text-left [grid-auto-rows:7.5rem] sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {tiles.slice(0, 9).map((tile) => (
+                <div key={tile.key} className={tile.rows === 3 ? "row-span-3" : "row-span-2"}>
+                  <LiveTile tile={tile} />
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-4 text-left sm:grid-cols-3 lg:grid-cols-5">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-2xl bg-card p-6">
+                  <p className="text-3xl font-semibold tracking-tight sm:text-4xl">{stat.value}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex justify-center">
               <LandingButton href="/components/motion">
-                {t("hero.browseComponents")}
-                <ArrowRight aria-hidden="true" />
+                {t("registry.explore")}
+                <ArrowUpRight aria-hidden="true" />
               </LandingButton>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-              <span>{t("home.worksWith")}</span>
-              <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                {WORKS_WITH.map(({ name, icon: Icon, className }) => (
-                  <li key={name} className="inline-flex items-center gap-1.5 text-foreground">
-                    <Icon className={cn("size-3.5", className)} />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          </section>
+
+          <SiteFooter />
+          <FrostBlurred className="fixed z-[9]" height="clamp(3.5rem,9vw,7rem)" />
+          <LandingDock />
         </div>
-
-      </section>
-
-      <LiveWall tiles={tiles} className="pt-16 sm:pt-20" />
-      <FaqList className="pt-16 sm:pt-24" />
-      <SiteFooter />
-    </div>
+      </FavoritesProvider>
+    </PackageManagerProvider>
   );
 }

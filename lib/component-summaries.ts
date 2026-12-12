@@ -6,6 +6,8 @@
 export const SUMMARY_MAX = 80;
 
 export const componentSummaries: Record<string, string> = {
+  avatar: "Deterministic SVG avatars from a name, in 21 procedural variants.",
+  moji: "Emoji avatars generated from a seed, with 22 shapes and 22 faces.",
   bookshelf: "Book spines that slide out and turn in 3D to show the cover.",
   "dropdown-menu":
     "Menus with a gliding highlight, submenus and full keyboard control.",
@@ -175,7 +177,7 @@ export const componentSummaries: Record<string, string> = {
   "message-scroller":
     "A chat viewport that follows streaming output until you scroll away.",
   "prompt-input":
-    "Agent prompt boxes with model choice, slash commands, reasoning and files.",
+    "Agent prompt boxes with models, slash commands, agents and search.",
   "todo-list":
     "An agent's task plan with morphing status marks and a done count.",
   "code-block":
@@ -214,6 +216,8 @@ export const componentSummaries: Record<string, string> = {
     "A weekly hours editor where days toggle and time ranges add in place.",
   "flight-seat-map":
     "A 3D aircraft cabin where your head pops up over the seat you pick.",
+  "service-bento":
+    "Brand tiles, a flipping invoice and a pause toggle in three panels.",
   swap: "A cross-chain swap with chain and token pickers and a live quote.",
   "dynamic-island": "An iOS-style pill that morphs between live activity views.",
   "command-palette":

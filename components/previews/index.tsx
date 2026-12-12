@@ -57,6 +57,9 @@ export const previews: Record<string, ComponentType> = {
   "agents/ai-prompt": dynamic(() =>
     import("./agents/ai-prompt.preview").then((m) => m.AiPromptPreview),
   ),
+  "agents/ai-prompt-search": dynamic(() =>
+    import("./agents/ai-prompt-search.preview").then((m) => m.AiPromptSearchPreview),
+  ),
   "agents/todo-list-rail": dynamic(() =>
     import("./agents/todo-list-rail.preview").then((m) => m.PlanRailPreview),
   ),
@@ -166,6 +169,11 @@ export const previews: Record<string, ComponentType> = {
   "agents/tool-approval": dynamic(() =>
     import("./agents/tool-approval.preview").then(
       (m) => m.ToolApprovalPreview,
+    ),
+  ),
+  "agents/tool-approval-queue": dynamic(() =>
+    import("./agents/tool-approval-queue.preview").then(
+      (m) => m.ToolApprovalQueuePreview,
     ),
   ),
   "agents/citations": dynamic(() =>
@@ -528,6 +536,11 @@ export const previews: Record<string, ComponentType> = {
       (m) => m.FlightSeatMapPreview,
     ),
   ),
+  "blocks/service-bento": dynamic(() =>
+    import("./blocks/service-bento.preview").then(
+      (m) => m.ServiceBentoPreview,
+    ),
+  ),
   "motion/table": dynamic(() =>
     import("./motion/table.preview").then((m) => m.TablePreview),
   ),
@@ -876,6 +889,12 @@ export const previews: Record<string, ComponentType> = {
   ),
   "motion/loader": dynamic(() =>
     import("./motion/loader.preview").then((m) => m.LoaderPreview),
+  ),
+  "motion/avatar": dynamic(() =>
+    import("./motion/avatar.preview").then((m) => m.AvatarPreview),
+  ),
+  "motion/moji": dynamic(() =>
+    import("./motion/moji.preview").then((m) => m.MojiPreview),
   ),
 };
 

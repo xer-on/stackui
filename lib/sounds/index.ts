@@ -2,6 +2,7 @@
 
 export { SoundProvider, useSound, useSoundSettings } from "@/lib/sound";
 export { bellSound } from "./bell";
+export { bloomSound } from "./bloom";
 export { bubbleSound } from "./bubble";
 export { burstSound } from "./burst";
 export { buzzSound } from "./buzz";

@@ -45,7 +45,7 @@ export type MorphNavEntry =
   | { kind: "link"; id: string; label: string; href: string; active: boolean };
 
 const TRIGGER =
-  "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium whitespace-nowrap outline-none transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring";
 
 // Long enough to cross a neighbouring link on the way to the next menu, short
 // enough that leaving the nav feels immediate.
@@ -172,10 +172,7 @@ export function MorphNav({ entries, className }: { entries: MorphNavEntry[]; cla
               key={entry.id}
               href={entry.href}
               onPointerEnter={scheduleClose}
-              className={cn(
-                TRIGGER,
-                entry.active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-              )}
+              className={TRIGGER}
             >
               {entry.label}
             </Link>
@@ -216,12 +213,7 @@ export function MorphNav({ entries, className }: { entries: MorphNavEntry[]; cla
                 if (expanded) panelRef.current?.querySelector<HTMLElement>("a")?.focus();
               }
             }}
-            className={cn(
-              TRIGGER,
-              entry.active || expanded
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
+            className={TRIGGER}
           >
             {entry.label}
             <ChevronDown

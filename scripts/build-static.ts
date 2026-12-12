@@ -11,10 +11,12 @@ import { buildComponentMarkdown, buildVariantMarkdown } from "../lib/component-m
 import { categoryPath, componentPath } from "../lib/component-paths";
 import { buildGuideMarkdown, GUIDE_SLUGS } from "../lib/guide-markdown";
 import { OG_SIZE } from "../lib/og";
-import { loadCardFonts } from "../lib/og-fonts";
 import { ogCardElement, ogCards } from "../lib/og-cards";
+import { loadCardFonts } from "../lib/og-fonts";
 import {
+  avatarsMarkdown,
   brandMarkdown,
+  mojisMarkdown,
   playgroundMarkdown,
   seoIndexMarkdown,
   themesMarkdown,
@@ -38,8 +40,8 @@ import { sitemapXml } from "../lib/sitemap";
 import { readSourceFile } from "../lib/source-files";
 import { THEME_CSS } from "../lib/theme-css";
 import { buildThemeItem, THEME_SLUG } from "../lib/theme-registry";
-import { allVariantPages, docsPathFor, variantPath } from "../lib/variant-pages";
 import { variantCopy } from "../lib/variant-copy";
+import { allVariantPages, docsPathFor, variantPath } from "../lib/variant-pages";
 
 const OUT = "dist/client";
 /** Bodies the Worker serves live here, out of the way of public URLs. */
@@ -200,6 +202,8 @@ async function buildMarkdownPages() {
   await write("/guides.md", seoIndexMarkdown("guides"));
   await write("/brand.md", brandMarkdown(await readFile("brand.md", "utf8")));
   await write("/themes.md", themesMarkdown());
+  await write("/tools/mojis.md", mojisMarkdown());
+  await write("/tools/avatars.md", avatarsMarkdown());
   await write("/playground.md", playgroundMarkdown());
 }
 

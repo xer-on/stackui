@@ -8,7 +8,9 @@ import {
   type LucideIcon,
   Palette,
   SlidersHorizontal,
+  Smile,
   Spline,
+  UserRound,
 } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { MorphNav, type MorphNavItem } from "@/components/app/chrome/morph-nav";
@@ -24,6 +26,8 @@ const SECTIONS = [
 const RESOURCES = [
   { key: "playground", href: "/playground", icon: SlidersHorizontal },
   { key: "themes", href: "/themes", icon: Palette },
+  { key: "moji", href: "/tools/mojis", icon: Smile },
+  { key: "avatars", href: "/tools/avatars", icon: UserRound },
   { key: "motionGuides", href: "/docs/motion-patterns", icon: Spline },
   { key: "howToGuides", href: "/guides", icon: GraduationCap },
 ] as const satisfies readonly { key: string; href: string; icon: LucideIcon }[];
@@ -74,9 +78,9 @@ export function HeaderNav({ pathname }: { pathname: string }) {
 
   return (
     <MorphNav
-      // Below xl the links do not fit beside search; the menu
+      // Below lg the links do not fit beside search; the menu
       // button covers those widths.
-      className="hidden xl:flex"
+      className="hidden lg:flex"
       entries={[
         {
           kind: "menu",

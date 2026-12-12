@@ -1,9 +1,9 @@
+import { componentDates } from "@/lib/component-dates";
 import { categoryPath, componentPath } from "@/lib/component-paths";
 import { allComponents, registry } from "@/lib/registry";
-import { componentDates } from "@/lib/component-dates";
 import { seoPagePath, seoPages } from "@/lib/seo-pages";
-import { allVariantPages, variantPath } from "@/lib/variant-pages";
 import { SITE_URL as SITE } from "@/lib/site";
+import { allVariantPages, variantPath } from "@/lib/variant-pages";
 
 type SitemapEntry = {
   url: string;
@@ -51,6 +51,8 @@ export function sitemap(): SitemapEntry[] {
     { url: `${SITE}/docs/openui`, lastModified: "2026-08-13", changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/docs/theme`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/themes`, lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE}/tools/mojis`, lastModified: "2026-12-12", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/tools/avatars`, lastModified: "2026-12-12", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/brand`, lastModified: "2026-11-27", changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/playground`, lastModified: "2026-11-27", changeFrequency: "monthly", priority: 0.5 },
   ];

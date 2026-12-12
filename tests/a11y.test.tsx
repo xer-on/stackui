@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import type { ReactElement } from "react";
-
 import { AgentActivity } from "@/components/agents/agent-activity";
+import { AIPrompt } from "@/components/agents/ai-prompt";
 import { ApprovalCard, type ApprovalCardQuestion } from "@/components/agents/approval-card";
 import { Citation, Citations } from "@/components/agents/citations";
 import { CodeBlock } from "@/components/agents/code-block";
@@ -22,12 +22,14 @@ import {
   MessageBubbleContent,
 } from "@/components/agents/message-bubble";
 import { MessageScroller } from "@/components/agents/message-scroller";
-import { AIPrompt } from "@/components/agents/ai-prompt";
 import { PromptInput } from "@/components/agents/prompt-input";
 import { StreamingResponse } from "@/components/agents/streaming-response";
 import { TodoList } from "@/components/agents/todo-list";
 import { ToolApproval } from "@/components/agents/tool-approval";
+import { ToolApprovalQueue } from "@/components/agents/tool-approval-queue";
 import { ToolResult } from "@/components/agents/tool-result";
+import { AvatarStudio } from "@/components/app/tools/avatars/playground";
+import { MojiStudio } from "@/components/app/tools/moji/playground";
 import {
   AdaptiveStepper,
   AdaptiveStepperDecrement,
@@ -35,9 +37,6 @@ import {
   AdaptiveStepperValue,
 } from "@/components/motion/adaptive-stepper";
 import { AnimatedBadge } from "@/components/motion/animated-badge";
-import { AnimatedQrCode } from "@/components/motion/qr-code";
-import { FlightSeatMap } from "@/components/motion/flight-seat-map";
-import { SwipeDeck } from "@/components/motion/swipe-deck";
 import {
   AnimatedSidebar,
   AnimatedSidebarContent,
@@ -63,6 +62,7 @@ import {
   FileTreeFile,
   FileTreeFolder,
 } from "@/components/motion/file-tree";
+import { FlightSeatMap } from "@/components/motion/flight-seat-map";
 import { Input } from "@/components/motion/input";
 import {
   ROUNDS as KNOCKOUT_WHEEL_ROUNDS,
@@ -89,6 +89,7 @@ import {
 import { PreviewRail } from "@/components/motion/preview-rail";
 import { ProjectFolder } from "@/components/motion/project-folder";
 import { PullToRefresh } from "@/components/motion/pull-to-refresh";
+import { AnimatedQrCode } from "@/components/motion/qr-code";
 import { RadioGroup, RadioGroupItem } from "@/components/motion/radio";
 import { RangeSlider } from "@/components/motion/range-slider";
 import { BubbleSlider } from "@/components/motion/range-slider-bubble";
@@ -108,11 +109,15 @@ import {
 } from "@/components/motion/select";
 import { SignUpForm } from "@/components/motion/signup-form";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { SwipeDeck } from "@/components/motion/swipe-deck";
 import { Switch } from "@/components/motion/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/motion/tabs";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { TextScramble } from "@/components/motion/text-scramble";
 import { Tooltip } from "@/components/motion/tooltip";
+import { messages } from "@/i18n/messages";
+import { PageMessages } from "@/src/routes/-pages/page-messages";
+import { withIntl } from "./intl";
 
 afterEach(cleanup);
 
@@ -409,6 +414,50 @@ const cases: Array<[name: string, render: () => ReactElement]> = [
         onApprove={() => {}}
         onAlwaysAllow={() => {}}
         onDeny={() => {}}
+      />
+    ),
+  ],
+  [
+    "ToolApprovalQueue pending",
+    () => (
+      <ToolApprovalQueue
+        calls={[
+          {
+            id: "search",
+            tool: "grep",
+            title: "Search the catalog",
+            state: "output-available",
+            output: ["lib/registry.ts:1187"],
+          },
+          {
+            id: "tests",
+            tool: "bash",
+            title: "Run the test suite",
+            input: "bun test",
+            reason: "Confirm the change before the commit.",
+            state: "approval-requested",
+          },
+        ]}
+        onRespond={() => {}}
+      />
+    ),
+  ],
+  [
+    "ToolApprovalQueue destructive",
+    () => (
+      <ToolApprovalQueue
+        calls={[
+          {
+            id: "delete",
+            tool: "delete_file",
+            title: "Delete the legacy fixture",
+            input: { path: "tests/fixtures/legacy-tool.json" },
+            reason: "Nothing reads it after the rewrite.",
+            destructive: true,
+            state: "approval-requested",
+          },
+        ]}
+        onRespond={() => {}}
       />
     ),
   ],
@@ -1052,4 +1101,56 @@ describe("accessibility", () => {
       expect(results.violations).toEqual([]);
     });
   }
+
+  test("MojiStudio has no axe violations", async () => {
+    const { container } = render(
+      withIntl(
+        <main>
+          <PageMessages page="mojis" messages={messages.Pages.mojis}>
+            <MojiStudio />
+          </PageMessages>
+        </main>,
+      ),
+    );
+    expect((await axe(container)).violations).toEqual([]);
+  }, 20000);
+
+  test("MojiStudio stage has no axe violations", async () => {
+    const { container } = render(
+      withIntl(
+        <main>
+          <PageMessages page="mojis" messages={messages.Pages.mojis}>
+            <MojiStudio initialView="seed" />
+          </PageMessages>
+        </main>,
+      ),
+    );
+    expect((await axe(container)).violations).toEqual([]);
+  }, 20000);
+
+  test("AvatarStudio has no axe violations", async () => {
+    const { container } = render(
+      withIntl(
+        <main>
+          <PageMessages page="avatars" messages={messages.Pages.avatars}>
+            <AvatarStudio />
+          </PageMessages>
+        </main>,
+      ),
+    );
+    expect((await axe(container)).violations).toEqual([]);
+  }, 20000);
+
+  test("AvatarStudio stage has no axe violations", async () => {
+    const { container } = render(
+      withIntl(
+        <main>
+          <PageMessages page="avatars" messages={messages.Pages.avatars}>
+            <AvatarStudio initialView="seed" />
+          </PageMessages>
+        </main>,
+      ),
+    );
+    expect((await axe(container)).violations).toEqual([]);
+  }, 20000);
 });

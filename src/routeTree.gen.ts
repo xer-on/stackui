@@ -29,6 +29,8 @@ import { Route as SiteMicroInteractionsIndexRouteImport } from './routes/_site/m
 import { Route as SiteMicroInteractionsSlugRouteImport } from './routes/_site/micro-interactions/$slug'
 import { Route as SiteSoundsIndexRouteImport } from './routes/_site/sounds/index'
 import { Route as SiteSoundsSlugRouteImport } from './routes/_site/sounds/$slug'
+import { Route as SiteToolsAvatarsRouteImport } from './routes/_site/tools/avatars'
+import { Route as SiteToolsMojisRouteImport } from './routes/_site/tools/mojis'
 import { Route as SiteComponentsCategoryIndexRouteImport } from './routes/_site/components/$category/index'
 import { Route as SiteComponentsCategorySlugIndexRouteImport } from './routes/_site/components/$category/$slug/index'
 import { Route as SiteComponentsCategorySlugVariantRouteImport } from './routes/_site/components/$category/$slug/$variant'
@@ -134,6 +136,16 @@ const SiteSoundsSlugRoute = SiteSoundsSlugRouteImport.update({
   path: '/sounds/$slug',
   getParentRoute: () => SiteRouteRoute,
 } as any)
+const SiteToolsAvatarsRoute = SiteToolsAvatarsRouteImport.update({
+  id: '/tools/avatars',
+  path: '/tools/avatars',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteToolsMojisRoute = SiteToolsMojisRouteImport.update({
+  id: '/tools/mojis',
+  path: '/tools/mojis',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
 const SiteComponentsCategoryIndexRoute =
   SiteComponentsCategoryIndexRouteImport.update({
     id: '/components/$category/',
@@ -168,6 +180,8 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof SiteGuidesSlugRoute
   '/micro-interactions/$slug': typeof SiteMicroInteractionsSlugRoute
   '/sounds/$slug': typeof SiteSoundsSlugRoute
+  '/tools/avatars': typeof SiteToolsAvatarsRoute
+  '/tools/mojis': typeof SiteToolsMojisRoute
   '/charts/': typeof SiteChartsIndexRoute
   '/components/': typeof SiteComponentsIndexRoute
   '/guides/': typeof SiteGuidesIndexRoute
@@ -192,6 +206,8 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof SiteGuidesSlugRoute
   '/micro-interactions/$slug': typeof SiteMicroInteractionsSlugRoute
   '/sounds/$slug': typeof SiteSoundsSlugRoute
+  '/tools/avatars': typeof SiteToolsAvatarsRoute
+  '/tools/mojis': typeof SiteToolsMojisRoute
   '/charts': typeof SiteChartsIndexRoute
   '/components': typeof SiteComponentsIndexRoute
   '/guides': typeof SiteGuidesIndexRoute
@@ -218,6 +234,8 @@ export interface FileRoutesById {
   '/_site/guides/$slug': typeof SiteGuidesSlugRoute
   '/_site/micro-interactions/$slug': typeof SiteMicroInteractionsSlugRoute
   '/_site/sounds/$slug': typeof SiteSoundsSlugRoute
+  '/_site/tools/avatars': typeof SiteToolsAvatarsRoute
+  '/_site/tools/mojis': typeof SiteToolsMojisRoute
   '/_site/charts/': typeof SiteChartsIndexRoute
   '/_site/components/': typeof SiteComponentsIndexRoute
   '/_site/guides/': typeof SiteGuidesIndexRoute
@@ -244,6 +262,8 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/micro-interactions/$slug'
     | '/sounds/$slug'
+    | '/tools/avatars'
+    | '/tools/mojis'
     | '/charts/'
     | '/components/'
     | '/guides/'
@@ -268,6 +288,8 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/micro-interactions/$slug'
     | '/sounds/$slug'
+    | '/tools/avatars'
+    | '/tools/mojis'
     | '/charts'
     | '/components'
     | '/guides'
@@ -293,6 +315,8 @@ export interface FileRouteTypes {
     | '/_site/guides/$slug'
     | '/_site/micro-interactions/$slug'
     | '/_site/sounds/$slug'
+    | '/_site/tools/avatars'
+    | '/_site/tools/mojis'
     | '/_site/charts/'
     | '/_site/components/'
     | '/_site/guides/'
@@ -449,6 +473,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteSoundsSlugRouteImport
       parentRoute: typeof SiteRouteRoute
     }
+    '/_site/tools/avatars': {
+      id: '/_site/tools/avatars'
+      path: '/tools/avatars'
+      fullPath: '/tools/avatars'
+      preLoaderRoute: typeof SiteToolsAvatarsRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/tools/mojis': {
+      id: '/_site/tools/mojis'
+      path: '/tools/mojis'
+      fullPath: '/tools/mojis'
+      preLoaderRoute: typeof SiteToolsMojisRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
     '/_site/components/$category/': {
       id: '/_site/components/$category/'
       path: '/components/$category'
@@ -488,6 +526,8 @@ interface SiteRouteRouteChildren {
   SiteGuidesSlugRoute: typeof SiteGuidesSlugRoute
   SiteMicroInteractionsSlugRoute: typeof SiteMicroInteractionsSlugRoute
   SiteSoundsSlugRoute: typeof SiteSoundsSlugRoute
+  SiteToolsAvatarsRoute: typeof SiteToolsAvatarsRoute
+  SiteToolsMojisRoute: typeof SiteToolsMojisRoute
   SiteChartsIndexRoute: typeof SiteChartsIndexRoute
   SiteComponentsIndexRoute: typeof SiteComponentsIndexRoute
   SiteGuidesIndexRoute: typeof SiteGuidesIndexRoute
@@ -513,6 +553,8 @@ const SiteRouteRouteChildren: SiteRouteRouteChildren = {
   SiteGuidesSlugRoute: SiteGuidesSlugRoute,
   SiteMicroInteractionsSlugRoute: SiteMicroInteractionsSlugRoute,
   SiteSoundsSlugRoute: SiteSoundsSlugRoute,
+  SiteToolsAvatarsRoute: SiteToolsAvatarsRoute,
+  SiteToolsMojisRoute: SiteToolsMojisRoute,
   SiteChartsIndexRoute: SiteChartsIndexRoute,
   SiteComponentsIndexRoute: SiteComponentsIndexRoute,
   SiteGuidesIndexRoute: SiteGuidesIndexRoute,

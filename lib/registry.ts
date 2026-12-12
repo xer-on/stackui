@@ -65,6 +65,38 @@ export const registry: CategoryEntry[] = [
       "Free, open-source animated React components built with Motion and Tailwind CSS, available as copy-paste source through the shadcn registry.",
     components: [
       {
+        slug: "moji",
+        name: "Moji",
+        description:
+          "An emoji-style avatar drawn as inline SVG from a seed string, with twenty-two body shapes, twenty-two expressions and six generative backgrounds. It breathes, drifts its gaze and blinks, and goes still for reduced motion.",
+        file: "components/motion/moji.tsx",
+        launchedAt: "2026-12-12",
+        keywords: [
+          "react avatar component",
+          "generative avatar",
+          "emoji avatar react",
+          "svg avatar",
+          "animated avatar",
+          "procedural avatar",
+        ],
+      },
+      {
+        slug: "avatar",
+        name: "Avatar",
+        description:
+          "A deterministic SVG avatar drawn from a name, in twenty-one procedural variants across gradient, fluid, classic and paletteless families. Five colours are generated from the same seed unless you pass your own, noise grain or animation can be layered on top, and no image file or network request is involved.",
+        file: "components/motion/avatar.tsx",
+        launchedAt: "2026-12-12",
+        keywords: [
+          "react avatar component",
+          "generative avatar",
+          "svg avatar",
+          "avatar placeholder",
+          "deterministic avatar",
+          "gradient avatar",
+        ],
+      },
+      {
         slug: "bookshelf",
         name: "Bookshelf",
         description:
@@ -2229,7 +2261,7 @@ export const registry: CategoryEntry[] = [
         name: "Prompt Input",
         guide: agentGuides["prompt-input"],
         description:
-          "Prompt boxes for agent apps: an auto-growing composer with prompt actions, model selection, keyboard submission and animated send and stop states, plus an AI Prompt variant that adds reasoning levels, slash commands as removable pills and files attached by picking, dropping or pasting.",
+          "Prompt boxes for agent apps: an auto-growing composer with prompt actions, model selection, keyboard submission and animated send and stop states, plus an AI Prompt variant that adds reasoning levels, slash commands as removable pills and files attached by picking, dropping or pasting, and an AI Prompt Search variant that runs one-line prompts against a chosen agent with web search on or off.",
         file: "components/agents/prompt-input.tsx",
         launchedAt: "2026-08-03",
         keywords: [
@@ -2241,6 +2273,8 @@ export const registry: CategoryEntry[] = [
           "LLM model picker",
           "prompt input with file attachments",
           "reasoning effort selector",
+          "agent search bar React",
+          "web search toggle",
         ],
         examples: [
           {
@@ -2264,6 +2298,17 @@ export const registry: CategoryEntry[] = [
             previewKey: "agents/ai-prompt",
             previewFile: "components/previews/agents/ai-prompt.preview.tsx",
             usageFile: "components/previews/agents/ai-prompt.usage.tsx",
+          },
+          {
+            slug: "search",
+            name: "AI Prompt Search",
+            description:
+              "A one-line agent search bar with an agent menu and a web search toggle, Enter to run and a send control that becomes Stop.",
+            launchedAt: "2026-12-08",
+            installSlug: "ai-prompt-search",
+            file: "components/agents/ai-prompt-search.tsx",
+            previewKey: "agents/ai-prompt-search",
+            previewFile: "components/previews/agents/ai-prompt-search.preview.tsx",
           },
         ],
       },
@@ -2507,9 +2552,33 @@ export const registry: CategoryEntry[] = [
         name: "Tool Approval",
         guide: agentGuides["tool-approval"],
         description:
-          "A human-in-the-loop permission card for reviewing tool details, allowing once, remembering access, or denying execution.",
+          "Human-in-the-loop permission for agent tool calls: a reviewable approval card, plus a queue that folds decided calls into a trace.",
         file: "components/agents/tool-approval.tsx",
         launchedAt: "2026-08-03",
+        extraFiles: ["components/agents/tool-approval-queue.tsx"],
+        examples: [
+          {
+            slug: "approval-card",
+            name: "Approval Card",
+            description:
+              "Review parameters, allow once, remember access, or deny, with an animated status and a details disclosure.",
+            installSlug: "tool-approval",
+            file: "components/agents/tool-approval.tsx",
+            previewKey: "agents/tool-approval",
+            previewFile: "components/previews/agents/tool-approval.preview.tsx",
+          },
+          {
+            slug: "approval-queue",
+            name: "Approval Queue",
+            description:
+              "The pending call in a card and every decided call folded into a trace line, with a held Allow for destructive calls.",
+            installSlug: "tool-approval-queue",
+            file: "components/agents/tool-approval-queue.tsx",
+            previewKey: "agents/tool-approval-queue",
+            previewFile:
+              "components/previews/agents/tool-approval-queue.preview.tsx",
+          },
+        ],
         keywords: [
           "AI tool approval UI",
           "agent permission component",
@@ -2863,6 +2932,23 @@ export const registry: CategoryEntry[] = [
           "seat map component",
           "cinema seat picker react",
           "booking seat selector",
+        ],
+      },
+      {
+        slug: "service-bento",
+        name: "Service Bento",
+        description:
+          "Three-panel plan showcase: brand tiles rise from a tiled floor while a pointer labelled as the viewer follows the pick, a monthly invoice card flips to the struck-through original price, and a pause control spotlights on a timer before the copy swaps to explain pausing. Prices, brands, timers and every string come from props, and the brand and paused selections work controlled or uncontrolled.",
+        file: "components/motion/service-bento.tsx",
+        launchedAt: "2026-12-08",
+        usageFile: "components/previews/blocks/service-bento.usage.tsx",
+        keywords: [
+          "bento grid react",
+          "pricing bento component",
+          "service showcase react",
+          "saas landing section",
+          "animated feature grid",
+          "subscription pause toggle",
         ],
       },
       {

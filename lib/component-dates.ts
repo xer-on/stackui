@@ -5,6 +5,8 @@
  * maintenance should not refresh every component's public update date.
  */
 const COMPONENT_DATES = {
+  "motion/avatar": { publishedAt: "2026-12-12", updatedAt: "2026-12-12" },
+  "motion/moji": { publishedAt: "2026-12-12", updatedAt: "2026-12-12" },
   "micro-interactions/like-button": { publishedAt: "2026-11-16", updatedAt: "2026-11-25" },
   "micro-interactions/bookmark-button": { publishedAt: "2026-11-16", updatedAt: "2026-11-25" },
   "micro-interactions/upvote-button": { publishedAt: "2026-11-16", updatedAt: "2026-11-25" },
@@ -234,7 +236,7 @@ const COMPONENT_DATES = {
   },
   "agents/tool-approval": {
     publishedAt: "2026-08-01",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-08",
   },
   "agents/citations": {
     publishedAt: "2026-08-01",
@@ -251,6 +253,7 @@ const COMPONENT_DATES = {
   "blocks/knockout-bracket": { publishedAt: "2026-07-12", updatedAt: "2026-11-30" },
   "blocks/availability-scheduler": { publishedAt: "2026-07-10", updatedAt: "2026-11-30" },
   "blocks/flight-seat-map": { publishedAt: "2026-12-02", updatedAt: "2026-12-02" },
+  "blocks/service-bento": { publishedAt: "2026-12-08", updatedAt: "2026-12-08" },
   "blocks/swap": { publishedAt: "2026-05-19", updatedAt: "2026-11-30" },
   "blocks/dynamic-island": { publishedAt: "2026-06-10", updatedAt: "2026-11-25" },
   "blocks/command-palette": { publishedAt: "2026-05-17", updatedAt: "2026-11-30" },

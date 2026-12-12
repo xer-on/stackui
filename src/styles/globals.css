@@ -56,20 +56,20 @@
 
 /* Dark mode - stackui Current. Semantic tokens follow the base via var(). */
 .dark {
-    --background: #151515;
-    --foreground: oklch(96% 0 0);
-    --card: #1c1c1c;
-    --muted-foreground: oklch(62% 0 0);
-    --border: rgb(255 255 255 / 0.05);
+    --background: #09090b;
+    --foreground: oklch(98% 0 0);
+    --card: #1a1a1a;
+    --muted-foreground: #a1a1aa;
+    --border: rgb(255 255 255 / 0.08);
     --border-strong: rgb(255 255 255 / 0.1);
     --accent: oklch(80% 0.18 195);
-    --accent-fg: #151515;
-    --primary: #f5f5f5;
-    --primary-foreground: #151515;
-    --glass-bg: rgb(28 28 28 / 0.55);
+    --accent-fg: #09090b;
+    --primary: #fafafa;
+    --primary-foreground: #09090b;
+    --glass-bg: rgb(26 26 26 / 0.55);
     --glass-border: rgb(255 255 255 / 0.08);
-    --glass-strong-bg: rgb(28 28 28 / 0.6);
-    --glass-thin-bg: rgb(21 21 21 / 0.45);
+    --glass-strong-bg: rgb(26 26 26 / 0.6);
+    --glass-thin-bg: rgb(9 9 11 / 0.45);
     --gradient-bg: linear-gradient(
         135deg,
         oklch(19% 0 0) 0%,
@@ -124,6 +124,7 @@
     --animate-action-archive: action-archive 520ms var(--ease-out) both;
     --animate-action-bell: action-bell 680ms var(--ease-out) both;
     --animate-action-settings: action-settings 720ms var(--ease-out) both;
+    --animate-orb-hue: orb-hue 10s ease-in-out infinite;
 
     @keyframes marquee {
         from {
@@ -222,6 +223,19 @@
         }
         100% {
             transform: rotate(90deg);
+        }
+    }
+    /* The hero's second orb slowly drifts through blue, violet and cyan. */
+    @keyframes orb-hue {
+        0%,
+        100% {
+            filter: hue-rotate(0deg) saturate(1);
+        }
+        33% {
+            filter: hue-rotate(-50deg) saturate(1.2);
+        }
+        66% {
+            filter: hue-rotate(45deg) saturate(0.92);
         }
     }
 }
@@ -342,6 +356,22 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* The theme switch runs the circle inside the hero's own snapshot: the panel
+   is revealed by the animation in `theme-button.tsx`, and the rest of the page
+   flips in one frame. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(hero-surface) {
+    animation: none;
+}
+::view-transition-new(hero-surface) {
+    animation: none;
 }
 
 @layer base {

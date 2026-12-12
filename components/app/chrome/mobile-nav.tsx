@@ -37,7 +37,7 @@ export function MobileNav() {
 
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia(sidebarPage ? "(min-width: 768px)" : "(min-width: 1280px)");
+    const desktop = window.matchMedia(sidebarPage ? "(min-width: 768px)" : "(min-width: 1024px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -69,22 +69,28 @@ export function MobileNav() {
     })),
     { href: "/playground", label: t("header.playground"), active: pathname.startsWith("/playground") },
     { href: "/themes", label: t("header.themes"), active: pathname.startsWith("/themes") },
+    { href: "/tools/mojis", label: t("header.moji"), active: pathname.startsWith("/tools/mojis") },
+    {
+      href: "/tools/avatars",
+      label: t("header.avatars"),
+      active: pathname.startsWith("/tools/avatars"),
+    },
   ];
 
   const close = () => setOpen(false);
 
   return (
-    <div className={sidebarPage ? "md:hidden" : "xl:hidden"}>
+    <div className={sidebarPage ? "md:hidden" : "lg:hidden"}>
       <Button
-        variant="ghost"
+        variant="secondary"
         size="icon"
-        className="rounded-full"
+        className="rounded-md"
         onClick={() => setOpen(true)}
         aria-label={t("mobileNav.open")}
         aria-haspopup="dialog"
         aria-expanded={open}
       >
-        <Menu className="h-5 w-5" />
+        <Menu className="size-5" />
       </Button>
       {/* Portalled: the scrolled header's backdrop blur would otherwise
           become the containing block of the drawer's fixed layers. */}

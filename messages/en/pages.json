@@ -307,6 +307,103 @@
       "copyReadySource": "Copy-ready source"
     }
   },
+  "mojis": {
+    "meta": {
+      "title": "Moji Studio",
+      "description": "A wall of seeded SVG avatars: pick a seed, shape, expression and background, watch the moji breathe on the stage, and copy the JSX."
+    },
+    "studio": {
+      "gallery": "Gallery",
+      "stage": "Stage",
+      "panel": "Controls",
+      "tools": "Tools",
+      "actions": "Studio actions",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "reset": "Reset"
+    },
+    "panel": {
+      "title": "Controls",
+      "stage": "Stage",
+      "gallery": "Gallery",
+      "shuffle": "Shuffle seed",
+      "allShapes": "All shapes",
+      "allExpressions": "All expressions",
+      "shape": "Shape",
+      "expression": "Expression",
+      "background": "Background",
+      "all": "All",
+      "size": "Size",
+      "motion": "Motion",
+      "wobble": "Wobble",
+      "hover": "Hover",
+      "click": "Click",
+      "on": "On",
+      "off": "Off"
+    },
+    "stage": {
+      "title": "Every moji you ship, in one studio",
+      "description": "A seed is the whole design. Type one, pick a shape, expression and background, and the same word draws a different avatar every time.",
+      "find": "Type a seed",
+      "seed": "Seed",
+      "placeholder": "stackui",
+      "randomize": "Shuffle seed",
+      "install": "Install",
+      "config": "Moji.tsx",
+      "footnote": "One deterministic SVG string per seed: no network, no fonts, no images. Reduced motion keeps it still."
+    },
+    "gallery": {
+      "list": "Moji gallery",
+      "empty": "No mojis to show."
+    }
+  },
+  "avatars": {
+    "meta": {
+      "title": "Avatar Studio",
+      "description": "A wall of deterministic SVG avatars: pick a name, a variant, an effect and motion, watch the avatar move on the stage, and copy the JSX."
+    },
+    "studio": {
+      "gallery": "Gallery",
+      "stage": "Stage",
+      "panel": "Controls",
+      "tools": "Tools",
+      "actions": "Studio actions",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "reset": "Reset"
+    },
+    "panel": {
+      "title": "Controls",
+      "stage": "Stage",
+      "gallery": "Gallery",
+      "shuffle": "Shuffle name",
+      "allVariants": "All variants",
+      "variant": "Variant",
+      "effect": "Effect",
+      "none": "None",
+      "noise": "Noise",
+      "circle": "Circle",
+      "size": "Size",
+      "motion": "Motion",
+      "on": "On",
+      "off": "Off"
+    },
+    "stage": {
+      "title": "Every avatar your product needs, from one name",
+      "description": "A name is the whole design. Type one, pick a variant or a family, and the same string draws a different avatar every time.",
+      "find": "Type a name",
+      "name": "Name",
+      "placeholder": "stackui",
+      "randomize": "Shuffle name",
+      "install": "Install",
+      "config": "Avatar.tsx",
+      "footnote": "One deterministic SVG string per name: no network, no fonts, no image files. Reduced motion keeps it still."
+    },
+    "gallery": {
+      "list": "Avatar gallery",
+      "empty": "No avatars to show."
+    }
+  },
   "brand": {
     "meta": {
       "title": "stackui Brand and Design System",

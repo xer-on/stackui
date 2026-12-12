@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslations } from "use-intl";
-import { FooterWordmark } from "./footer-wordmark";
 import { categoryPath } from "@/lib/component-paths";
 import { Link } from "@/lib/navigation";
+import { FooterWordmark } from "./footer-wordmark";
 
 // A constant, not `new Date()`: prerendered HTML and the client must render the same year.
 const COPYRIGHT_YEAR = 2026;
@@ -46,6 +46,8 @@ export function SiteFooter() {
         { href: categoryPath("charts"), label: t("header.charts") },
         { href: categoryPath("micro-interactions"), label: t("header.micro-interactions") },
         { href: categoryPath("sounds"), label: t("header.sounds") },
+        { href: "/tools/mojis", label: t("header.moji") },
+        { href: "/tools/avatars", label: t("header.avatars") },
       ],
     },
     {

@@ -53,6 +53,67 @@ function soundAbout(name: string, exportName: string, what: string, useWhen: str
 }
 
 export const componentAbout: Partial<Record<string, ComponentAbout>> = {
+  avatar: {
+    overview:
+      "Avatar is a deterministic SVG avatar for React. A name is hashed into a five-colour palette and one of twenty-one procedural variants: gradient geometry, fluid blobs, classic characters and paletteless ink. Pass a single variant, a whole family or \"all\" to let the name pick across every variant, set circle to clip it round, effect to \"noise\" for a grain layer on the families that support it, animate for the variants that move, or colours to use your own five hex values. The output is one inline SVG, so nothing is fetched over the network.",
+    useWhen: [
+      "Profile placeholders and member lists where the same id should always look the same.",
+      "Assistant and agent interfaces that need a distinct face per conversation.",
+      "Seeded artwork in docs, demos and fixtures without shipping image files.",
+    ],
+    accessibility:
+      "Each avatar is one SVG with role=\"img\" and an aria-label naming its source, such as \"Avatar for rifat\". That repeats the name you probably already render beside the avatar, so hide the duplicate, give the avatar its own label, or mark a decorative avatar aria-hidden. Animation stops when the system asks for reduced motion, and no variant depends on colour alone to be recognised.",
+    faq: [
+      {
+        question: "How do I get the same avatar for the same user?",
+        answer:
+          "Pass a stable string, such as a user id or an email address, as name. The name is hashed, so the palette and the variant never change between renders or reloads.",
+      },
+      {
+        question: "What does passing \"all\" do?",
+        answer:
+          "It picks one of the twenty-one variants deterministically from the name. A family name (\"gradient\", \"fluid\", \"classic\", \"paletteless\") limits the pick to that family.",
+      },
+      {
+        question: "Can it render on the server?",
+        answer:
+          "Yes. createAvatar is pure and the Avatar component renders the same SVG on the server and after hydration; the only client-only input is the reduced-motion preference.",
+      },
+    ],
+  },
+  moji: {
+    overview:
+      "Moji is a generative emoji-style avatar for React. A seed string decides the palette and geometry, while the shape, expression and background props pick from twenty-two bodies, twenty-two faces and six generative backgrounds. The face is drawn as inline SVG every frame, so it breathes, its gaze drifts, it blinks, and hover or click can flash another expression. No image files or network requests are involved.",
+    useWhen: [
+      "Assistant and agent interfaces that need a distinct face per conversation.",
+      "Comment threads, activity feeds and member lists where the same person should look the same everywhere.",
+      "Profile placeholders generated from a user id or email address.",
+    ],
+    accessibility:
+      "The avatar renders inline SVG with no name of its own, so wrap it in a labelled link or button, or render the person's name next to it, as the site header does. Animation stops when the system asks for reduced motion and the pose freezes without the avatar disappearing. The hover and click expressions are extras: they never replace the label, and every expression is also reachable through the expression prop.",
+    faq: [
+      {
+        question: "How do I get the same avatar for the same person?",
+        answer:
+          "Pass the same seed every time. The seed is hashed deterministically, so the palette and body shape never change between renders or reloads.",
+      },
+      {
+        question: "Do I need to ship images or fonts?",
+        answer:
+          "No. The avatar is built from paths and gradients at render time, so there are no image files, sprites or extra requests.",
+      },
+      {
+        question: "Can it render on the server?",
+        answer:
+          "Yes. Pass frozenAt with a time in seconds to lock the pose, and the markup is identical on the server and after hydration.",
+      },
+      {
+        question: "How do I get a specific body shape or face?",
+        answer:
+          "Pass shape or expression by name, such as lion or loving. Use all to let the seed pick, which keeps the avatar stable without pinning a look.",
+      },
+    ],
+  },
   "expanding-arrow-button": {
     overview:
       "Animated CTA Buttons are three call-to-action buttons for React, each built with Framer Motion and styled with Tailwind CSS. The Expanding Arrow Button grows its accent tile across the button into a dotted arrow trail on hover or focus. The Hold Action Button fills with a liquid wave while it is held and only fires once the hold completes, so a brief tap cannot trigger it. The Slide Action Button asks the user to drag a thumb to the end of its track before it confirms, and springs back if released early.",
@@ -2607,15 +2668,16 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
 
   "prompt-input": {
     overview:
-      "Prompt Input is an AI chat composer for React. The textarea grows with the prompt between minRows and maxRows, Enter sends and Shift plus Enter adds a line, and the send button swaps into a stop button while a response is loading, with a thin arc circling it while the agent works. It can show a model menu and an add menu built on the stackui Dropdown Menu, and slash commands: typing / at the start of a word lists your commands above the input, filtered as you type, and picking one writes it into the prompt. Icon swaps are animated by Framer Motion. The page ships two files: Prompt Input, this composer, and AI Prompt, which keeps the growth, slash list and send to stop swap and adds a reasoning picker, an optional promo line, slash commands that become removable pills, and attachments picked with the paperclip, dropped or pasted.",
+      "Prompt Input is an AI chat composer for React. The textarea grows with the prompt between minRows and maxRows, Enter sends and Shift plus Enter adds a line, and the send button swaps into a stop button while a response is loading, with a thin arc circling it while the agent works. It can show a model menu and an add menu built on the stackui Dropdown Menu, and slash commands: typing / at the start of a word lists your commands above the input, filtered as you type, and picking one writes it into the prompt. Icon swaps are animated by Framer Motion. The page ships three files: Prompt Input, this composer; AI Prompt, which keeps the growth, slash list and send to stop swap and adds a reasoning picker, an optional promo line, slash commands that become removable pills, and attachments picked with the paperclip, dropped or pasted; and AI Prompt Search, the same composer on one line with an agent menu and a web search toggle.",
     useWhen: [
       "An AI chat app needs a message box with a model selector and a send or stop button.",
       "An agent workspace needs an actions menu to attach files, add context or pick a tool before sending.",
       "A coding assistant needs a multiline prompt field that grows with the instruction instead of scrolling a single line.",
       "The box should also own the reasoning level and show attachments as chips before they are sent, which is the AI Prompt variant.",
+      "A search bar should send one-line prompts to a chosen agent with web search on or off, which is the AI Prompt Search variant.",
     ],
     accessibility:
-      "The composer is a form with a labeled textarea (\"Prompt\" by default), and the send, stop and actions buttons have labels such as \"Send prompt\", \"Stop generating\" and \"Add to prompt\". Enter submits only when the prompt is not empty and ignores Enter during IME composition, so typing in languages like Japanese or Chinese does not send early. After sending, focus returns to the textarea. While the slash command list is open, focus stays in the textarea: the arrow keys move through the commands, Enter or Tab picks one and Escape closes the list, and the textarea points at the highlighted command with aria-activedescendant. With reduced motion enabled, the send and stop swap and the plus icon rotation happen without movement. In the AI Prompt variant the paperclip is a labeled file input rather than an unlabeled icon, every attachment gets a remove button named after its file, and the reasoning trigger is a real button whose menu carries the level in use.",
+      "The composer is a form with a labeled textarea (\"Prompt\" by default), and the send, stop and actions buttons have labels such as \"Send prompt\", \"Stop generating\" and \"Add to prompt\". Enter submits only when the prompt is not empty and ignores Enter during IME composition, so typing in languages like Japanese or Chinese does not send early. After sending, focus returns to the textarea. While the slash command list is open, focus stays in the textarea: the arrow keys move through the commands, Enter or Tab picks one and Escape closes the list, and the textarea points at the highlighted command with aria-activedescendant. With reduced motion enabled, the send and stop swap and the plus icon rotation happen without movement. In the AI Prompt variant the paperclip is a labeled file input rather than an unlabeled icon, every attachment gets a remove button named after its file, and the reasoning trigger is a real button whose menu carries the level in use. In the AI Prompt Search variant the field is a searchbox with the same label, the agent trigger is a real button whose menu marks the agent in use, the web search row is a menu checkbox that keeps its state visible, and Escape stops a reply in progress.",
     faq: [
       {
         question: "How do I build a ChatGPT style prompt input in React?",
@@ -3187,6 +3249,34 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
         question: "What happens when I click a seat another passenger holds?",
         answer:
           "That passenger becomes the one you are seating, so you can move them. Clicking the active passenger's own seat removes it.",
+      },
+    ],
+  },
+  "service-bento": {
+    overview:
+      "Service Bento is a three-panel plan showcase for React, built with Framer Motion and Tailwind CSS, for a landing section that has to look alive while it explains what a plan includes. The first panel spreads a quiet tile floor behind a row of brand tiles; picking one lifts it, drops the rest and slides a pointer labelled as the viewer under it, while the tiles advance on a timer if nobody picks. The second panel is a monthly invoice card that slides up with the price, then flips to the struck-through original price and back, so the discount lands without a badge. The third panel wraps the pause control in breathing rings, and the control spotlights on a timer before the copy swaps to explain what pausing keeps. Brands, prices, currency, locale and every string come from props or labels, and the invoice price is formatted once for both panels.",
+    useWhen: [
+      "A productized service or retainer needs one section that shows scope, price and a pause.",
+      "A landing page wants a bento of live panels instead of three static feature cards.",
+      "A subscription pitch has to show the anchor price next to the monthly fee.",
+    ],
+    accessibility:
+      "Each brand tile is a toggle button labelled Select followed by the brand name, and pressed while it is the selected one, so the row reads as a single choice. The pause control is a toggle button whose text is Pause or Resume and whose pressed state matches the plan. The tile floor, pointer pills, invoice skeleton lines and rings are hidden from assistive technology because they repeat what the copy and the controls already say. Prices are plain text and never a live region, so the invoice flip does not interrupt reading. With reduced motion the tiles do not lift, the pointer does not glide, the invoice cross-fades and the rings hold still; autoPlay={false} also stops the brand timer.",
+    faq: [
+      {
+        question: "Can I use my own brand logos?",
+        answer:
+          "Yes. Each brand takes an icon of any React node, such as a logo component or an SVG, and falls back to the brand name's first letter when you leave it out.",
+      },
+      {
+        question: "How do I stop the brand tiles from advancing?",
+        answer:
+          "Pass autoPlay={false}. People can still pick a tile, and brand with onBrandChange drive the selection from your own state.",
+      },
+      {
+        question: "How are the prices formatted?",
+        answer:
+          "With Intl.NumberFormat from currency and locale, rounded to whole units, so 1990 with USD and en-US renders as $1,990. The invoice and the struck-through price share one formatter.",
       },
     ],
   },

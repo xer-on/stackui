@@ -1,12 +1,11 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useTranslations } from "use-intl";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
+import { useTranslations } from "use-intl";
 import {
-  CommandPalette,
   type CommandItem,
+  CommandPalette,
 } from "@/components/motion/command-palette";
 import { useRouter } from "@/lib/navigation";
 import { componentSearchEntries } from "@/lib/site-search";
@@ -40,7 +39,7 @@ function useIsMac() {
 }
 
 /** Site search trigger backed by the library's own command palette. */
-export function SiteSearch({ className }: { className?: string }) {
+export function SiteSearch() {
   const t = useTranslations("Chrome");
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -71,22 +70,22 @@ export function SiteSearch({ className }: { className?: string }) {
         type="button"
         aria-label={t("search.label")}
         onClick={() => setOpen(true)}
-        className={cn(
-          "group flex h-9 w-full items-center gap-2 rounded-full border border-border bg-transparent pr-[5px] pl-3 text-sm text-muted-foreground outline-none transition-colors hover:border-(--color-border-strong) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-          className,
-        )}
+        className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-md border border-border bg-transparent p-1 text-xs text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring 2xl:w-52 2xl:justify-start 2xl:pr-1.5"
       >
-        <Search aria-hidden="true" className="size-4 shrink-0" />
-        <span className="hidden flex-1 truncate text-left sm:block">{t("search.trigger")}</span>
-        {/* A pill 6px inside the field's outer edge on every side (5px of
-            padding plus the 1px border): 24px tall in a 36px field, so its
-            radius follows the field's. */}
-        <kbd
-          className="ml-auto hidden h-6 shrink-0 items-center gap-0.5 rounded-full border border-border px-2 font-sans text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-(--color-border-strong) group-hover:text-foreground md:inline-flex"
-        >
-          <span className={isMac ? "text-xs" : undefined}>{isMac ? "⌘" : "Ctrl"}</span>
-          <span>K</span>
-        </kbd>
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+          <Search aria-hidden="true" className="size-4" />
+        </span>
+        <span className="hidden min-w-0 flex-1 truncate text-left 2xl:block">
+          {t("search.trigger")}
+        </span>
+        <span className="ml-auto hidden shrink-0 items-center gap-1 2xl:inline-flex">
+          <kbd className="pointer-events-none inline-flex h-5 min-w-5 items-center justify-center rounded bg-muted px-1 font-sans text-[11px] font-medium text-muted-foreground">
+            {isMac ? "⌘" : "Ctrl"}
+          </kbd>
+          <kbd className="pointer-events-none inline-flex h-5 min-w-5 items-center justify-center rounded bg-muted px-1 font-sans text-[11px] font-medium text-muted-foreground">
+            K
+          </kbd>
+        </span>
       </button>
       <CommandPalette
         items={items}

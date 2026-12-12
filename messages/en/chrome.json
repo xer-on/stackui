@@ -6,18 +6,24 @@
     "charts": "Charts",
     "micro-interactions": "Interactions",
     "sounds": "Sounds",
+    "moji": "Moji",
+    "avatars": "Avatars",
     "playground": "Playground",
     "themes": "Themes",
     "resources": "Resources",
     "motionGuides": "Motion guides",
     "howToGuides": "How-to guides",
     "menuCount": "{count} components",
+    "cta": "Browse components",
+    "github": "stackui on GitHub",
     "menu": {
       "components": "Buttons, menus, inputs and overlays",
       "blocks": "Composed widgets and full flows",
       "agents": "Chat, reasoning and prompt input",
       "playground": "Tune motion and copy the code",
       "themes": "Pick colors and copy the tokens",
+      "moji": "Emoji avatars from a seed",
+      "avatars": "Deterministic avatars from a name",
       "motionGuides": "Timing, easing and reduced motion",
       "howToGuides": "Recipes for common animated UI"
     }
@@ -35,8 +41,7 @@
   "theme": {
     "label": "Theme",
     "light": "Light",
-    "dark": "Dark",
-    "system": "System"
+    "dark": "Dark"
   },
   "dock": {
     "email": "Email"
