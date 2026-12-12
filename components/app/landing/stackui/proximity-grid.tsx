@@ -59,10 +59,11 @@ const GridCell = memo(function GridCell({
 }: GridCellProps) {
   // Smoothstep falloff, flat 0 outside the response radius so distant cells
   // never re-render when the pointer moves elsewhere.
+  // Every motion value is read before any early return: the transform only
+  // subscribes to what it reads, and a short-circuit would leave the pointer
+  // position untracked after the first cell evaluation.
   const influence = useTransform(() => {
     const active = pointerActive.get();
-    if (active <= 0) return 0;
-
     const distance = Math.hypot(pointerX.get() - centerX, pointerY.get() - centerY);
     if (distance >= radius) return 0;
 
