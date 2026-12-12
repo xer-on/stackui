@@ -158,18 +158,22 @@ export function ProximityGrid({
       Array.from({ length: totalCells }, (_, index) => {
         const column = index % metrics.columns;
         const row = Math.floor(index / metrics.columns);
+        // The grid lays cells out cellSize + gap apart, so centres have to
+        // include the gap or the response drifts toward the top-left corner.
+        const pitch = metrics.cellSize + gap;
         return {
           id: `cell-${row}-${column}`,
-          centerX: (column + 0.5) * metrics.cellSize,
-          centerY: (row + 0.5) * metrics.cellSize,
+          centerX: column * pitch + metrics.cellSize / 2,
+          centerY: row * pitch + metrics.cellSize / 2,
         };
       }),
-    [totalCells, metrics.columns, metrics.cellSize],
+    [totalCells, metrics.columns, metrics.cellSize, gap],
   );
 
   return (
     <div
       ref={containerRef}
+      onPointerEnter={handlePointerMove}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={cn("relative size-full overflow-hidden", className)}
