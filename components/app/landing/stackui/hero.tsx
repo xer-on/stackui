@@ -5,6 +5,7 @@ import { HeroBadgeText } from "./hero-badge-text";
 import { HeroSurface } from "./hero-surface";
 import { InlineInstallBar } from "./inline-install-bar";
 import { PixelFillButton } from "./pixel-fill-button";
+import { ProximityGrid } from "./proximity-grid";
 import { StatusBadge } from "./status-badge";
 
 /**
@@ -18,8 +19,15 @@ export function SpaceHero() {
 
   return (
     <section className="relative overflow-hidden pt-24 pb-8 md:pb-12">
-      <HeroSurface className="mx-2 max-w-[77.5rem] rounded-[2.5rem] bg-muted px-5 pt-12 pb-16 sm:px-6 md:mx-auto md:pt-20 md:pb-24">
-        <div className="flex flex-col items-center justify-center text-center">
+      <HeroSurface className="mx-2 max-w-[77.5rem] overflow-hidden rounded-[2.5rem] bg-muted md:mx-auto">
+        <ProximityGrid
+          cellSize={72}
+          gap={6}
+          proximity={3}
+          inset={7}
+          className="[--proximity-cell:color-mix(in_oklab,var(--color-foreground)_5%,transparent)]"
+        >
+          <div className="relative flex flex-col items-center justify-center px-5 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
           <Link
             href="/components/motion"
             className="group inline-flex items-center outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
@@ -52,7 +60,8 @@ export function SpaceHero() {
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <PixelFillButton href="/components/motion">{t("browseComponents")}</PixelFillButton>
           </div>
-        </div>
+          </div>
+        </ProximityGrid>
       </HeroSurface>
     </section>
   );
