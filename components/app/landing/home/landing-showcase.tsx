@@ -4,7 +4,6 @@ import { FrostBlurred } from "@/components/app/chrome/frost-blurred";
 import { SiteFooter } from "@/components/app/chrome/site-footer";
 import { SpaceHero } from "@/components/app/landing/stackui/hero";
 import { LandingDock } from "@/components/app/landing/stackui/landing-dock";
-import { ProximityGrid } from "@/components/app/landing/stackui/proximity-grid";
 import { FavoritesProvider } from "@/lib/favorites";
 import { PackageManagerProvider } from "@/lib/package-manager";
 import { allComponents, INSTALLABLE_COUNT, registry } from "@/lib/registry";
@@ -33,14 +32,7 @@ export function LandingShowcase() {
   return (
     <PackageManagerProvider>
       <FavoritesProvider>
-        <div className="relative isolate">
-          <ProximityGrid
-            cellSize={72}
-            gap={6}
-            proximity={3}
-            inset={7}
-            className="pointer-events-none fixed inset-0 -z-10 [--proximity-cell:color-mix(in_oklab,var(--color-foreground)_5%,transparent)]"
-          />
+        <div className="relative">
           <SpaceHero />
 
           <section

@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type GridCellRadius = "square" | "rounded" | "full";
@@ -136,33 +136,19 @@ export function ProximityGrid({
     return () => observer.disconnect();
   }, [cellSize, gap]);
 
-  // Window-level, so the grid also works as a fixed background layer behind content
-  // that would otherwise swallow every pointer event.
-  useEffect(() => {
-    const layer = containerRef.current;
-    if (!layer || isReducedMotion) return;
-
-    const move = (event: PointerEvent) => {
+  const handlePointerMove = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
       // Touch has no leave event, so tracking it would strand the lit cells.
-      if (event.pointerType !== "mouse") return;
-      const rect = layer.getBoundingClientRect();
+      if (isReducedMotion || event.pointerType !== "mouse") return;
+      const rect = event.currentTarget.getBoundingClientRect();
       pointerX.set(event.clientX - rect.left);
       pointerY.set(event.clientY - rect.top);
       pointerActive.set(1);
-    };
+    },
+    [isReducedMotion, pointerX, pointerY, pointerActive],
+  );
 
-    const leave = (event: PointerEvent) => {
-      if (!event.relatedTarget) pointerActive.set(0);
-    };
-
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerout", leave);
-
-    return () => {
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerout", leave);
-    };
-  }, [isReducedMotion, pointerX, pointerY, pointerActive]);
+  const handlePointerLeave = useCallback(() => pointerActive.set(0), [pointerActive]);
 
   const responseRadius = metrics.cellSize * Math.max(1, proximity);
   const totalCells = metrics.columns * metrics.rows;
@@ -184,6 +170,8 @@ export function ProximityGrid({
   return (
     <div
       ref={containerRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={cn("relative size-full overflow-hidden", className)}
     >
       <div
