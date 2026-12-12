@@ -18,7 +18,7 @@ export function SpaceHero() {
 
   return (
     <section className="relative overflow-hidden pt-24 pb-8 md:pb-12">
-      <HeroSurface className="mx-2 max-w-[77.5rem] md:mx-auto">
+      <HeroSurface className="mx-2 max-w-[77.5rem] overflow-hidden rounded-[2.5rem] bg-muted md:mx-auto">
         <div className="relative flex flex-col items-center justify-center px-5 pt-12 pb-16 text-center sm:px-6 md:pt-20 md:pb-24">
           <Link
             href="/components/motion"
