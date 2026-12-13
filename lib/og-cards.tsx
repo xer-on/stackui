@@ -17,14 +17,14 @@ const PAGE_CARDS = {
     description:
       "Register animated React components, generate OpenUI Lang, and render an interactive UI stream.",
     label: "Integration guide",
-    command: "stackui.dev/docs/openui",
+    command: "www.stackui.space/docs/openui",
   },
   guides: {
     title: "React animation guides",
     description:
       "How to build common animated React interfaces, step by step, with stackui components.",
     label: "Guides",
-    command: "stackui.dev/guides",
+    command: "www.stackui.space/guides",
   },
 } as const;
 

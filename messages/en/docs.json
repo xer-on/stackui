@@ -105,7 +105,7 @@
   "install": {
     "cli": "CLI",
     "manual": "Manual",
-    "themeNotice": "Needs stackui's theme tokens once: paste the theme CSS, or with shadcn run <code>npx shadcn add https://stackui.dev/r/theme.json</code>. <link>Theme setup</link>",
+    "themeNotice": "Needs stackui's theme tokens once: paste the theme CSS, or with shadcn run <code>npx shadcn add https://www.stackui.space/r/theme.json</code>. <link>Theme setup</link>",
     "dependencies": "Install dependencies",
     "addFiles": "{count, plural, one {Add # file} other {Add # files}}",
     "filesHint": "Put each file at the same path in your project. Read or copy them one at a time in the Code tab above.",

@@ -1,4 +1,4 @@
-// WebMCP tools for stackui.dev: a browser API (W3C Web Machine Learning CG
+// WebMCP tools for stackui.space: a browser API (W3C Web Machine Learning CG
 // draft) where a page registers tools and an AI agent working in the tab
 // calls them instead of reading the page. Every tool here only reads: the
 // catalog comes from lib/registry.ts and docs from the static Markdown the

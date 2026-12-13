@@ -11,7 +11,7 @@ Built with React 19, TypeScript, Tailwind CSS 4 and [motion](https://motion.dev)
 npx shadcn@latest add @stackui/button-base
 
 # direct URL
-npx shadcn@latest add https://stackui.dev/r/button-base.json
+npx shadcn@latest add https://www.stackui.space/r/button-base.json
 ```
 
 Every component page also shows the raw source, so you can copy files instead. Internal helpers ship with the component; no runtime dependency on this site.

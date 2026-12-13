@@ -15,7 +15,7 @@ import { PageMessages } from "./page-messages";
 
 const PAGE_PATH = "/docs/theme";
 
-const SHADCN_INIT = `npx shadcn@latest add https://stackui.dev/r/theme.json`;
+const SHADCN_INIT = `npx shadcn@latest add https://www.stackui.space/r/theme.json`;
 
 const H2_CLASS = "text-xl font-medium tracking-tight text-foreground";
 

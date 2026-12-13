@@ -29,10 +29,10 @@ const ENDPOINTS = [
 const WEBMCP_SPEC_URL = "https://webmachinelearning.github.io/webmcp/";
 
 const FETCH_SNIPPET = `// 1. Discover what exists
-const idx = await fetch('https://stackui.dev/r').then((r) => r.json());
+const idx = await fetch('https://www.stackui.space/r').then((r) => r.json());
 
 // 2. Fetch a component
-const entry = await fetch(\`https://stackui.dev/r/\${slug}\`).then((r) => r.json());
+const entry = await fetch(\`https://www.stackui.space/r/\${slug}\`).then((r) => r.json());
 
 // 3. Write files into the user's project
 for (const file of entry.files) {
@@ -46,16 +46,16 @@ const SHADCN_SNIPPET = `# Official registry namespace (shadcn directory)
 npx shadcn@latest add @stackui/animated-toast-stack
 
 # Direct URL, no namespace needed
-npx shadcn@latest add https://stackui.dev/r/animated-toast-stack.json`;
+npx shadcn@latest add https://www.stackui.space/r/animated-toast-stack.json`;
 
 const ENTRY_SHAPE = `{
   "slug": "swap",
   "name": "Multi-chain Swap",
   "description": "Cross-chain swap widget with chain + token selectors, animated flip and quote.",
   "category": "blocks",
-  "page_url": "https://stackui.dev/components/blocks/swap",
-  "detail_url": "https://stackui.dev/r/swap",
-  "raw_url": "https://stackui.dev/r/swap/raw",
+  "page_url": "https://www.stackui.space/components/blocks/swap",
+  "detail_url": "https://www.stackui.space/r/swap",
+  "raw_url": "https://www.stackui.space/r/swap/raw",
   "dependencies": ["motion", "lucide-react", "react"],
   "internal": ["@/lib/utils"],
   "files": [

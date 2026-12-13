@@ -6,7 +6,7 @@ const CODE_EXT = /\.(tsx?|jsx?|css|mjs|cjs)$/;
 // banner right after the directive when present, otherwise at the very top.
 const DIRECTIVE_RE = /^\s*(["']use (?:client|server)["'];?[^\n]*\n)/;
 
-/** Component docs page URL, e.g. https://stackui.dev/components/motion/tabs */
+/** Component docs page URL, e.g. https://www.stackui.space/components/motion/tabs */
 export function pageUrlFor(categorySlug: string, pageSlug: string) {
   return `${SITE_URL}${componentPath(categorySlug, pageSlug)}`;
 }

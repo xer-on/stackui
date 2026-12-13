@@ -1,4 +1,4 @@
-// The only code that runs per request. Everything else on stackui.dev is a
+// The only code that runs per request. Everything else on stackui.space is a
 // static asset (wrangler.jsonc `assets`), which Cloudflare serves without
 // invoking this Worker. It runs first only for the paths in `run_worker_first`:
 //   /r, /r/*   registry endpoints: extensionless JSON and text need their

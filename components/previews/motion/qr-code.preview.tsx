@@ -28,7 +28,7 @@ export function QrCodePreview() {
           ))}
         </TabsList>
       </Tabs>
-      <AnimatedQrCode value="https://stackui.dev" shown={shown} variant={variant} />
+      <AnimatedQrCode value="https://www.stackui.space" shown={shown} variant={variant} />
       <Button size="sm" onClick={() => setShown((s) => !s)} aria-pressed={shown}>
         <QrCode className="size-4" aria-hidden />
         {shown ? "Hide code" : "Show code"}

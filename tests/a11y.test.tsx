@@ -1008,7 +1008,7 @@ const cases: Array<[name: string, render: () => ReactElement]> = [
   ],
   [
     "AnimatedQrCode shown",
-    () => <AnimatedQrCode value="https://stackui.dev" shown variant="ripple" />,
+    () => <AnimatedQrCode value="https://www.stackui.space" shown variant="ripple" />,
   ],
   [
     "FlightSeatMap with passengers, taken and selected seats",

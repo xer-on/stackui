@@ -2,7 +2,7 @@
 
 The motion toolkit for React and Next.js. This file is the design system for the site and every library component: type, radius, size, color, surfaces, motion and voice. `AGENTS.md` stays authoritative for code, motion implementation, accessibility and registry rules. `src/styles/globals.css` holds the executable tokens.
 
-A live version of this file is public at [stackui.dev/brand](https://stackui.dev/brand) (`src/routes/-pages/brand-page.tsx`); keep the two in sync.
+A live version of this file is public at [www.stackui.space/brand](https://www.stackui.space/brand) (`src/routes/-pages/brand-page.tsx`); keep the two in sync.
 
 ## Character
 

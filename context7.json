@@ -5,7 +5,7 @@
   "folders": ["components", "lib"],
   "excludeFiles": ["AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "brand.md"],
   "rules": [
-    "Install components with the shadcn CLI: npx shadcn@latest add @stackui/<slug>. The slug list is at https://stackui.dev/r.",
+    "Install components with the shadcn CLI: npx shadcn@latest add @stackui/<slug>. The slug list is at https://www.stackui.space/r.",
     "Components are copied into the project as source, so edit them in place instead of wrapping them.",
     "Components use the motion package (Framer Motion v12) imported from motion/react, and Tailwind CSS 4.",
     "Pass className to any component; it is merged with cn() from @/lib/utils.",
