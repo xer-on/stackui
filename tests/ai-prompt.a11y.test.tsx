@@ -60,7 +60,12 @@ test("AIPrompt lists slash commands and turns the picked one into a pill", async
   fireEvent.keyDown(input, { key: "Enter" });
   expect(input.value).toBe("");
   const pill = getByRole("button", { name: "Remove command review" });
-  await waitFor(() => expect(queryByRole("listbox")).toBeNull());
+  // The list unmounts from its exit animation. Waiting on real time keeps React's
+  // act() out of motion's frames, which never settle under happy-dom.
+  for (let i = 0; i < 30 && queryByRole("listbox"); i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  expect(queryByRole("listbox")).toBeNull();
 
   fireEvent.click(pill);
   expect(queryByRole("button", { name: "Remove command review" })).toBeNull();
